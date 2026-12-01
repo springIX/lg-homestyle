@@ -941,24 +941,36 @@
           $(this).hide();
         });
 
-      $(document).on('click', '[data-tab-btn] > button', function (e) {
-        e.preventDefault();
+      $(document)
+        .off('click.homeSetTab', '[data-tab-btn] > button')
+        .on('click.homeSetTab', '[data-tab-btn] > button', function (e) {
+          e.preventDefault();
 
-        const $btnWrap = $(this).parent();              // [data-tab-btn]
-        const key = $btnWrap.data('tab-btn');           // "A"
-        const idx = $(this).index();                    // 버튼 index
+          const $btnWrap = $(this).parent();
+          const key = $btnWrap.attr('data-tab-btn');
+          const idx = $btnWrap.children('button').index(this);
 
-        // 버튼 on
-        $btnWrap.children('button').removeClass('on');
-        $(this).addClass('on');
+          const $scope = $btnWrap.closest('section, article, .wrap, .container');
+          const $root = $scope.length ? $scope : $(document);
 
-        // 같은 key 컨텐츠 찾기 (같은 섹션/블록 안에서만)
-        const $scope = $btnWrap.closest('section, article, .wrap, .container');
-        const $contWrap = ($scope.length ? $scope : $(document)).find('[data-tab-cont="' + key + '"]').first();
+          // 같은 값의 모든 버튼 그룹 동기화
+          $root.find('[data-tab-btn]').filter(function () {
+            return $(this).attr('data-tab-btn') === key;
+          }).each(function () {
+            $(this).children('button')
+              .removeClass('on')
+              .eq(idx).addClass('on');
+          });
 
-        // 컨텐츠 on (직속자식 index 매칭)
-        $contWrap.children().removeClass('on').eq(idx).addClass('on');
-      });
+          // 같은 값의 모든 콘텐츠 그룹 동기화
+          $root.find('[data-tab-cont]').filter(function () {
+            return $(this).attr('data-tab-cont') === key;
+          }).each(function () {
+            $(this).children()
+              .removeClass('on')
+              .eq(idx).addClass('on');
+          });
+        });
 
       $(document)
         .off('click.dataToggle')
@@ -1016,56 +1028,24 @@
       const hasCategory = document.querySelector('#category .swiper'); // ✅ 추가
       const hasExclusiveProduct = document.querySelector('#exclusive_product .swiper'); // ✅ 추가
       const hasBrandIntroduce = document.querySelector('#brand_introduce .swiper'); // ✅ 추가
+      const hasPopularCombination = document.querySelector('#popular_combination .swiper'); // ✅ 추가
 
-      if (!hasBenefits && !hasCrosssale && !hasHomestyling && !hasInterior && !hasHowToApply && !hasAiHomeStyling && !hasHowToBuy && !hasBrandCollection && !hasTimeSale && !hasCategory && !hasExclusiveProduct && !hasBrandIntroduce) return;
+      if (!hasBenefits && !hasCrosssale && !hasHomestyling && !hasInterior && !hasHowToApply && !hasAiHomeStyling && !hasHowToBuy && !hasBrandCollection && !hasTimeSale && !hasCategory && !hasExclusiveProduct && !hasBrandIntroduce && !hasPopularCombination) return;
 
       swiperInited = true;
 
-      // ✅ 공통
-      const win = $(window);
-      const mo_break_point = 780;
-      const remToPx = (rem) => rem * parseFloat(getComputedStyle(document.documentElement).fontSize);
-
-      // ✅ how_to_apply 전용 swiper 인스턴스
-      let swiperHowToApply = null;
-
-      // ✅ 모바일에서만 생성 / PC에서는 destroy
-      function syncHowToApplySwiper() {
-        // DOM 없으면 정리만
-        const exists = document.querySelector('#how_to_apply .swiper');
-        if (!exists) {
-          if (swiperHowToApply) {
-            swiperHowToApply.destroy(true, true);
-            swiperHowToApply = null;
-          }
-          return;
-        }
-
-        const win_w = win.width();
-
-        if (win_w <= mo_break_point) {
-          if (!swiperHowToApply) {
-            swiperHowToApply = new Swiper('#how_to_apply .swiper', {
-              speed: 800,
-              spaceBetween: 8,
-              slidesPerView: 1,
-              pagination: {
-                el: '#how_to_apply .pagi',
-                clickable: true,
-              },
-            });
-          }
-        } else {
-          if (swiperHowToApply) {
-            swiperHowToApply.destroy(true, true);
-            swiperHowToApply = null;
-          }
-        }
+      // how_to_apply: PC·모바일 공통 적용
+      if (hasHowToApply && !hasHowToApply.swiper) {
+        new Swiper(hasHowToApply, {
+          speed: 800,
+          spaceBetween: 10,
+          slidesPerView: 1,
+          scrollbar: {
+            el: '#how_to_apply .scr_bar',
+            draggable: true,
+          },
+        });
       }
-
-      // ✅ 최초 1회 + 리사이즈 때마다 동기화
-      syncHowToApplySwiper();
-      win.off('resize.howToApply').on('resize.howToApply', syncHowToApplySwiper);
 
       // 1) benefits
       if (hasBenefits) {
@@ -1288,6 +1268,25 @@
             new Swiper(swiperEl, {
               slidesPerView: 3,
               spaceBetween: 6,
+              speed: 800,
+              observer: true,
+              observeParents: true,
+              scrollbar: {
+                el: swiperEl.querySelector('.scr_bar'),
+                draggable: true,
+              },
+            });
+          }
+        });
+      }
+
+      // 12) Popular Combination
+      if (hasPopularCombination) {
+        document.querySelectorAll('#popular_combination .swiper').forEach(swiperEl => {
+          if (!swiperEl.swiper) {
+            new Swiper(swiperEl, {
+              slidesPerView: 1,
+              spaceBetween: 10,
               speed: 800,
               observer: true,
               observeParents: true,

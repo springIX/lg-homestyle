@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no"
+    name="viewport" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <title>Monthly Home Set ｜ Combined Discount</title>
+
+  <!-- Preload critical CSS -->
+
+  <link rel="preload" href="https://www.lge.co.kr/home_style_pages/2026/03/only_mo_monthly_home_set/src/css/common2.css"
+    as="style">
+  <link rel="stylesheet"
+    href="https://www.lge.co.kr/home_style_pages/2026/03/only_mo_monthly_home_set/src/css/common2.css">
+
+</head>
+
+<body style="padding: 0; margin: 0;">
+  <div class="monthly_home_set combined_discount combined_discount_2603 combined_discount_2606">
+    <section class="key_visual">
+      <img src="https://static-store.lge.co.kr/editor/475/2611300039475.jpg" alt="홈스타일 시몬스 임직원 혜택. 36% 할인 + 20% 쿠폰">
+      <h1 class="blind">홈스타일 시몬스 임직원 혜택. 36% 할인 + 20% 쿠폰</h1>
+    </section>
+
+    <section id="benefits">
+      <div class="benefits_info  pd_b ty2 mt_0">
+        <div class="layout_inner ">
+          <div class="home_set_tit">
+            <h2>결제일 할인과 무이자 혜택까지</h2>
+            <p>할인부터 무이자, 캐시백 혜택까지 모두 챙기세요</p>
+          </div>
+          <div class="swiper">
+            <div class="home_set_tab mo">
+              <button class="on">10% 결제혜택</button>
+              <button>7% 결제일 할인</button>
+              <button>무이자 혜택</button>
+              <!-- <button>네이버포인트 적립</button> -->
+            </div>
+            <ul class="swiper-wrapper">
+              <li class="swiper-slide"
+                onclick="location.href='https://www.lge.co.kr/benefits/exhibitions/detail-PE00584001';">
+                <div class="txt_box">
+                  <h3><em>10%</em> 결제 혜택</h3>
+                  <p class="txt1">LGE.COM 신한카드로 <br class="mo">50만원 이상 결제 시 할인 제공</p>
+                  <p class="txt2">(플러스 서비스 이용 시 10% 캐시백 적용) </p>
+                </div>
+                <div class="img_box">
+                  <img
+                    src="https://www.lge.co.kr/home_style_pages/2026/03/only_mo_monthly_home_set/src/images/combined_discount_2603/benefits_info01.png"
+                    alt="">
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <div class="txt_box">
+                  <h3><em>7%</em> 결제일 할인</h3>
+                  <p class="txt1">신한/현대/KB국민/롯데/우리카드로 <br class="mo">50만원 이상 결제 시 할인 제공</p>
+                  <p class="txt2">(매월 1인당 누적 100만원, 횟수 제한 없음) </p>
+                </div>
+                <div class="img_box">
+                  <img
+                    src="https://www.lge.co.kr/home_style_pages/2026/03/only_mo_monthly_home_set/src/images/combined_discount_2603/benefits_info03.png"
+                    alt="">
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <div class="txt_box">
+                  <h3><em>12개월 무이자</em> 혜택</h3>
+                  <p class="txt1">신한/현대/KB국민/롯데/하나/우리카드로 <br class="mo">100만원 이상 결제 시 적용</p>
+                  <p class="txt2">(플러스 서비스 이용 시 10% 캐시백 적용) </p>
+                </div>
+                <div class="img_box">
+                  <img
+                    src="https://www.lge.co.kr/home_style_pages/2026/03/only_mo_monthly_home_set/src/images/combined_discount_2603/benefits_info01.png"
+                    alt="">
+                </div>
+              </li>
+              <!-- <li class="swiper-slide">
+                <div class="txt_box">
+                  <h3><em>7% 네이버페이</em> 포인트 적립</h3>
+                  <p class="txt1">네이버페이 15만원 이상 결제 시 <br class="mo">포인트 적립 혜택 제공</p>
+                  <p class="txt2">(최대 10만원)</p>
+                </div>
+                <div class="img_box">
+                  <img src="https://www.lge.co.kr/home_style_pages/2026/03/only_mo_monthly_home_set/src/images/combined_discount_2603/benefits_info04.png" alt="">
+                </div>
+              </li> -->
+            </ul>
+            <div class="scr_bar mo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 1. jQuery -->
+  <script src="https://code.jquery.com/jquery-latest.min.js"></script>
+  <script src="https://www.lge.co.kr/home_style_pages/2026/03/only_mo_monthly_home_set/src/js/swiper.min.js"></script>
+  <script>        const $benefitsInfo =
+      $('#benefits .benefits_info');
+
+    const $benefitTabs =
+      $benefitsInfo.find(
+        '.home_set_tab button'
+      );
+
+    function setBenefitTab(index) {
+      $benefitTabs
+        .removeClass('on')
+        .eq(index)
+        .addClass('on');
+    }
+
+    swiperBenefits = new Swiper(
+      '#benefits .benefits_info .swiper',
+      {
+        speed: 800,
+        spaceBetween: 8,
+        slidesPerView: 1.1,
+
+        scrollbar: {
+          el: '#benefits .benefits_info .scr_bar',
+          draggable: true
+        },
+
+        on: {
+          init: function () {
+            setBenefitTab(this.activeIndex);
+          },
+
+          slideChange: function () {
+            setBenefitTab(this.activeIndex);
+          }
+        }
+      }
+    );
+
+    $benefitTabs
+      .off('click.benefitTab')
+      .on('click.benefitTab', function (e) {
+        e.preventDefault();
+
+        const index =
+          $benefitTabs.index(this);
+
+        swiperBenefits.slideTo(index);
+      });</script>
+</body>
+
+</html>
