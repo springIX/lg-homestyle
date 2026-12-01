@@ -18,9 +18,6 @@
   line-height: 1.4;
   font-weight: inherit;
 }
-.monthly_home_set .swiper-wrapper {
-  height: auto;
-}
 .monthly_home_set {
   /* //GENERAL GENERAL GENERAL GENERAL GENERAL GENERAL */
   /* PUBLIC PUBLIC PUBLIC PUBLIC PUBLIC PUBLIC */
@@ -56,8 +53,7 @@
   top: 0;
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .monthly_home_set .flex {
   display: flex;
@@ -366,6 +362,11 @@
 .monthly_home_set .notice_box.ty_white button::after {
   filter: invert(0.9);
 }
+.monthly_home_set .notice_box.ty_bar {
+  border-top: 1px solid #ddd !important;
+  padding-top: 14rem !important;
+  margin-top: 30rem !important;
+}
 .monthly_home_set .pd_t {
   padding-top: 60rem;
 }
@@ -486,6 +487,9 @@
 .monthly_home_set .home_set_btn .arr.ty_down {
   transform: rotate(-90deg);
 }
+.monthly_home_set .home_set_btn .arr.ty_down2 {
+  transform: rotate(-90deg);
+}
 .monthly_home_set .home_set_btn.ty_white {
   background-color: #fff;
   color: #111 !important;
@@ -604,8 +608,7 @@
 .monthly_home_set .img_tab button .img_box img {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .monthly_home_set .img_tab button span {
   display: block;
@@ -636,24 +639,6 @@
 .monthly_home_set .c-product__list:not(.ty_row, .ty_package) .c-product__item {
   min-width: 0;
   position: relative;
-}
-.monthly_home_set .c-product__list:not(.ty_row, .ty_package) .c-product__item.c-product__item--error {
-  touch-action: none;
-  pointer-events: none;
-}
-.monthly_home_set .c-product__list:not(.ty_row, .ty_package) .c-product__item.c-product__item--error::after {
-  content: "SOLD OUT";
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  left: 0;
-  top: 0;
-  background: #efedeb;
-  border-radius: 8rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #000;
 }
 .monthly_home_set .c-product__list:not(.ty_row, .ty_package) .c-product__item .c-product__visual {
   border-radius: 8rem;
@@ -845,8 +830,7 @@
 .monthly_home_set .c-product__list.ty_row .c-product__item > span > a * {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .monthly_home_set .c-product__list.ty_row .c-product__item .c-product__info-container {
   padding: 0 0 0 8rem;
@@ -1155,14 +1139,14 @@
 .monthly_home_set {
   /* 품절 */
 }
-.monthly_home_set .c-product__item.c-product__item--sold-out {
+.monthly_home_set .c-product__item.c-product__item--sold-out, .monthly_home_set .c-product__item.c-product__item--error {
   touch-action: none;
   pointer-events: none;
 }
-.monthly_home_set .c-product__item.c-product__item--sold-out > span > a {
+.monthly_home_set .c-product__item.c-product__item--sold-out > span > a, .monthly_home_set .c-product__item.c-product__item--error > span > a {
   position: relative;
 }
-.monthly_home_set .c-product__item.c-product__item--sold-out > span > a::after {
+.monthly_home_set .c-product__item.c-product__item--sold-out > span > a::after, .monthly_home_set .c-product__item.c-product__item--error > span > a::after {
   content: "일시품절";
   position: absolute;
   width: 100%;
@@ -1179,7 +1163,7 @@
   font-size: clamp(10px, 12rem, 9999rem);
   z-index: 1;
 }
-.monthly_home_set .c-product__item.c-product__item--sold-out .c-product__info-container {
+.monthly_home_set .c-product__item.c-product__item--sold-out .c-product__info-container, .monthly_home_set .c-product__item.c-product__item--error .c-product__info-container {
   opacity: 0.5;
 }
 .monthly_home_set .banner_box {
@@ -1224,6 +1208,7 @@
 .monthly_home_set .banner_box_list a .txt_box .tit {
   font-size: 18rem;
   font-weight: 600;
+  opacity: 0.8;
 }
 .monthly_home_set .banner_box_list a .txt_box .info {
   font-size: 14rem;
@@ -1243,6 +1228,9 @@
 }
 .monthly_home_set .banner_box_list a.gray2 {
   background-color: #e7e7e7;
+}
+.monthly_home_set .banner_box_list a.purple {
+  background-color: #E1D6E8;
 }
 .monthly_home_set .home_set_tit + .banner_box_list {
   margin-top: 0;
@@ -1850,6 +1838,10 @@
   background-color: #F4F2F2;
   padding-bottom: 60rem;
 }
+.monthly_home_set section#special_brand .full_img {
+  margin-left: -20rem !important;
+  width: calc(100% + 40rem) !important;
+}
 .monthly_home_set section#special_brand .special_brand_list > li {
   border-radius: 16rem;
   overflow: hidden;
@@ -1884,7 +1876,7 @@
 .monthly_home_set section#special_brand .special_brand_list > li .img_box img {
   width: 100%;
 }
-.monthly_home_set section#special_brand .special_brand_list > li .img_box h3 {
+.monthly_home_set section#special_brand .special_brand_list > li .img_box h3, .monthly_home_set section#special_brand .special_brand_list > li .img_box .tit_box {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -1892,6 +1884,15 @@
   font-size: 22rem;
   font-weight: 600;
   color: #fff;
+}
+.monthly_home_set section#special_brand .special_brand_list > li .img_box .tit_box h3 {
+  position: static;
+  padding: 0;
+}
+.monthly_home_set section#special_brand .special_brand_list > li .img_box .tit_box p {
+  font-size: 12rem;
+  font-weight: 400;
+  margin-top: 4rem;
 }
 .monthly_home_set section#special_brand .special_brand_list > li .txt_box {
   padding: 40rem;
@@ -1922,7 +1923,6 @@
   padding: 8rem 20rem;
   border: 1px solid #000;
   border-radius: 999rem;
-  width: -moz-max-content;
   width: max-content;
   margin-top: 20rem;
   transition: 0.3s ease;
@@ -2074,6 +2074,35 @@
     transform: translate(-50%, 0);
   }
 }
+.monthly_home_set section#special_brand .special_brand_list[data-tab-cont] > li:not(.on) {
+  display: none;
+}
+.monthly_home_set section#special_brand [data-tab-cont] > article:not(.on) {
+  display: none;
+}
+.monthly_home_set section#special_brand .tab_wrap {
+  position: absolute;
+  left: 0;
+  height: 0;
+  width: 100%;
+  z-index: 2;
+}
+.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] {
+  width: 100%;
+  aspect-ratio: 1/0.526;
+  position: relative;
+  display: flex;
+}
+.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button {
+  width: 100%;
+  height: 100%;
+  font-size: 0;
+  color: transparent;
+}
+.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button + button {
+  width: 39.5%;
+  flex-shrink: 0;
+}
 .monthly_home_set {
   /* COMBINED DISCOUNT */
 }
@@ -2112,6 +2141,11 @@
 .monthly_home_set.combined_discount .not_badge_list .c-product__item .c-product__badge-container::before {
   display: none !important;
 }
+.monthly_home_set.combined_discount .dsc_txt {
+  margin-top: 20rem;
+  text-align: center;
+  color: #666;
+}
 .monthly_home_set.combined_discount section#benefits .brand_box {
   display: flex;
   gap: 12rem;
@@ -2131,6 +2165,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 12rem;
+  overflow: visible;
 }
 @media (min-width: 0px) {
   .monthly_home_set.combined_discount section#popular_combination .combination_box {
@@ -2698,9 +2733,19 @@
   font-weight: 600;
   font-size: 16rem;
 }
+.monthly_home_set.combined_discount section#how_to_buy .swiper .swiper-wrapper .swiper-slide .txt_box h3 em {
+  color: #F31E11;
+}
 .monthly_home_set.combined_discount section#how_to_buy .swiper .swiper-wrapper .swiper-slide .txt_box p {
   color: #444;
   font-size: 14rem;
+}
+.monthly_home_set.combined_discount section#how_to_buy .swiper .swiper-wrapper .swiper-slide .txt_box span {
+  display: block;
+  font-size: 12rem;
+  color: #666;
+  font-weight: 500;
+  margin-top: 2rem;
 }
 .monthly_home_set.combined_discount section#how_to_buy .swiper .swiper-wrapper .swiper-slide img {
   width: 100%;
@@ -3037,9 +3082,6 @@
 .monthly_home_set.combined_discount section#product_pavilion .pd_list .c-product:not(.on) {
   display: none;
 }
-.monthly_home_set.combined_discount section#view_all_brands {
-  background-color: #F6F6F6;
-}
 .monthly_home_set.combined_discount section#view_all_brands .brand_list ul {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -3189,11 +3231,6 @@
 }
 .monthly_home_set.combined_discount section#benefit .benefit_list.ty_col3 ul li a h3, .monthly_home_set.combined_discount section#benefit .benefit_list.ty_col3 ul li span h3 {
   font-size: 15rem;
-}
-.monthly_home_set.combined_discount section#benefit .benefit_list .dsc_txt {
-  margin-top: 20rem;
-  text-align: center;
-  color: #666;
 }
 .monthly_home_set.combined_discount section#review_event .review_event_img {
   margin-bottom: 24rem;
@@ -3398,8 +3435,8 @@
   color: #8f8f8f;
   font-weight: 500;
 }
-.monthly_home_set.combined_discount .home_set_tit + .brand_point {
-  margin-top: -20rem;
+.monthly_home_set.combined_discount .bg_gray .brand_point ul {
+  background-color: #fff;
 }
 .monthly_home_set {
   /* COMBINED DISCOUNT */

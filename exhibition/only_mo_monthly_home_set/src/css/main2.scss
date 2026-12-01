@@ -7,7 +7,6 @@
   /* GENERAL GENERAL GENERAL GENERAL GENERAL GENERAL */
   @at-root .PcPdpExhibitionDetailView_bannerArea__btHpF .monthly_home_set img{ max-width: unset;}
   abbr, acronym, address, applet, article, aside, audio, big, blockquote, body, canvas, caption, center, cite, code, dd, details, dfn, div, dl, dt, embed, fieldset, figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6, header, hgroup, html, iframe, img, ins, kbd, label, legend, li, mark, menu, nav, object, ol, output, p, pre, q, ruby, samp, section, small, strike, summary, table, tbody, td, textarea, tfoot, th, thead, time, tr, tt, ul, var, video{ color: inherit; font-size: inherit; line-height: 1.4; font-weight: inherit;}
-  .swiper-wrapper{ height: auto;}
   /* //GENERAL GENERAL GENERAL GENERAL GENERAL GENERAL */
   
   /* PUBLIC PUBLIC PUBLIC PUBLIC PUBLIC PUBLIC */
@@ -154,6 +153,7 @@
     &.ty_white button{ color: #ccc;
       &::after{ filter: invert(0.9);}
     }
+    &.ty_bar{ border-top: 1px solid #ddd !important; padding-top: 14rem !important; margin-top: 30rem !important;}
   }
   .pd_t{ padding-top: 60rem;}
   .pd_b{ padding-bottom: 100rem;
@@ -191,6 +191,7 @@
     .arr{ display: inline-block; width: 20rem; transform: rotate(180deg);
       &.ty_2{ transform: rotate(180deg);}
       &.ty_down{  transform: rotate(-90deg);}
+      &.ty_down2{  transform: rotate(-90deg);}
     }
     &.ty_white{ background-color: #fff; color: #111 !important;}
   }
@@ -242,11 +243,11 @@
       @include screen("mo") { margin-top: 8rem; gap:28rem 8rem; grid-template-columns: repeat(2, 1fr);}
     }
     .c-product__item{ min-width: 0; position: relative;
-      // 품절상품 & 제품조회실패는 SOLD OUT 처리
-      &.c-product__item--error{ touch-action: none; pointer-events: none;
-        &::after{ content: 'SOLD OUT'; width: 100%; height: 100%; position: absolute; left: 0; top: 0; background: #efedeb; border-radius: 8rem; display: flex; align-items: center; justify-content: center; color: #000;}
-      }
-      // 품절상품 & 제품조회실패는 SOLD OUT 처리
+      // 제품조회실패는 SOLD OUT 처리
+      // &.c-product__item--error{ touch-action: none; pointer-events: none;
+      //   &::after{ content: 'SOLD OUT'; width: 100%; height: 100%; position: absolute; left: 0; top: 0; background: #efedeb; border-radius: 8rem; display: flex; align-items: center; justify-content: center; color: #000;}
+      // }
+      // 제품조회실패는 SOLD OUT 처리
       
       .c-product__visual{ border-radius: 8rem; overflow: hidden;}
       .c-product__info-container{ padding: 12rem 8rem 0;
@@ -416,11 +417,13 @@
   }
     
   /* 품절 */
-  .c-product__item.c-product__item--sold-out{ touch-action: none; pointer-events: none;
-    > span > a{ position: relative;
-      &::after{ content: '일시품절'; position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-color: #0005; display: flex; align-items: center; justify-content: center; color: #fff; border-radius: 8rem; white-space: nowrap; @include font-size(12rem); z-index: 1;}
+  .c-product__item{
+    &.c-product__item--sold-out, &.c-product__item--error{ touch-action: none; pointer-events: none;
+      > span > a{ position: relative;
+        &::after{ content: '일시품절'; position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-color: #0005; display: flex; align-items: center; justify-content: center; color: #fff; border-radius: 8rem; white-space: nowrap; @include font-size(12rem); z-index: 1;}
+      }
+      .c-product__info-container{ opacity: .5;}
     }
-    .c-product__info-container{ opacity: .5;}
   }
 
   .banner_box{ margin-top: 20rem;
@@ -433,13 +436,14 @@
       &::after{ content: '';  width: 16rem; height: 16rem; background: url(../images/arr.svg)no-repeat center center / contain ; transform: rotate(180deg); flex-shrink: 0;}
       .thumb{width: 100rem; flex-shrink: 0;}
       .txt_box{ width: 100%;
-        .tit{ font-size: 18rem; font-weight: 600;}
+        .tit{ font-size: 18rem; font-weight: 600; opacity: .8;}
         .info{ font-size: 14rem; font-weight: 500; color: #262626; opacity: .7; margin-top: 2rem;}
       }
       &.red{ background-color: #EBD2CE;}
       &.orange{ background-color: #EFDBCA;}
       &.gray{ background-color: #E8DDDB;}
       &.gray2{ background-color: #e7e7e7;}
+      &.purple{ background-color: #E1D6E8;}
     }
   }
   .home_set_tit + .banner_box_list{ margin-top: 0;}
@@ -711,6 +715,7 @@
 
     &#special_brand{
       .eastern_edition{ background-color: #F4F2F2; padding-bottom: 60rem;}
+      .full_img{ @include m_full_layout;}
       .special_brand_list{
         > li{ border-radius: 16rem; overflow: hidden; display: flex;
           @include screen("mo") { display: block;}
@@ -721,7 +726,11 @@
           .img_box{ width: 630rem; flex-shrink: 0; position: relative;
             @include screen("mo") { width: 100%;}
             img{ width: 100%;}
-            h3{ position: absolute; left: 0; bottom: 0; padding: 24rem 20rem; font-size: 22rem; font-weight: 600; color: #fff;}
+            h3, .tit_box{ position: absolute; left: 0; bottom: 0; padding: 24rem 20rem; font-size: 22rem; font-weight: 600; color: #fff;}
+            .tit_box{ 
+              h3{ position: static; padding: 0;}
+              p{ font-size: 12rem; font-weight: 400; margin-top: 4rem;}
+            }
           }
           .txt_box{ padding: 40rem; display: flex; flex-direction: column; justify-content: space-between; width: 100%; position: relative; background-color: #fff;
             @include screen("mo") { padding: 16rem 20rem 20rem;}
@@ -781,7 +790,15 @@
             &:hover{ z-index: 4;
               .pd_anchor_info{ transform: translate(-50%, 0);}
             }
-
+          }
+        }
+        &[data-tab-cont] > li:not(.on){ display: none;}
+      }
+      [data-tab-cont] > article:not(.on){ display: none;}
+      .tab_wrap{ position: absolute; left: 0; height: 0; width: 100%; z-index: 2;
+        [data-tab-btn=holiday_mood]{width: 100%; aspect-ratio:1/0.526; position: relative; display: flex;
+          button{ width: 100%; height: 100%; font-size: 0; color: transparent;
+            + button{ width: 39.5%; flex-shrink: 0;}
           }
         }
       }
@@ -806,6 +823,7 @@
     .not_badge_list .c-product__item .c-product__badge-container{
       &::before{ display: none !important;}
     }
+              .dsc_txt{ margin-top: 20rem; text-align: center; color: #666;}
     section{
       &#benefits{
         .brand_box{display: flex; gap: 12rem;
@@ -816,7 +834,7 @@
         }
       }
       &#popular_combination{
-        .combination_box{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 12rem;
+        .combination_box{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 12rem; overflow: visible;
           @include screen("mo") { display: flex; flex-direction: column; gap: 12rem;}
           article{ border-radius: 8rem; overflow: hidden; 
             .img_box{ margin-bottom: 12rem;}
@@ -1080,8 +1098,12 @@
                   content: "STEP 0"counter(how_to_buy);
                   display: inline-block; font-size: 12rem; font-weight: 700; color: #666; border-radius: 999rem; padding: 2rem 8rem; background-color: #f3f3f0; margin: 0 auto; 
                 }
-                h3{ margin: 12rem 0 2rem; font-weight: 600; font-size: 16rem;}
+                h3{ margin: 12rem 0 2rem; font-weight: 600; font-size: 16rem;
+                  em{ color: $ci;}
+                
+                }
                 p{ color: #444; font-size: 14rem;}
+                span{ display: block; font-size: 12rem; color: #666; font-weight: 500; margin-top: 2rem;}
               }
               img{ width: 100%; transition: 1s ease; transform: translateY(30rem);}
               &.swiper-slide-active img{ transform: translateY(0);}
@@ -1265,7 +1287,7 @@
         }
       }
 
-      &#view_all_brands{ background-color: #F6F6F6;
+      &#view_all_brands{
         .brand_list{
           ul{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 16rem 30rem; text-align: center; 
             @include screen("mo2") { gap: 12rem 30rem;}
@@ -1345,7 +1367,6 @@
               }
             }
           }
-          .dsc_txt{ margin-top: 20rem; text-align: center; color: #666;}
         }
       }
       &#review_event{
@@ -1439,8 +1460,16 @@
           }
         }
       }
+
     }
-    .home_set_tit + .brand_point{ margin-top: -20rem;}
+    .bg_gray{
+      .brand_point{
+        ul{background-color: #fff;
+          li{  }
+        }
+      }
+    }
+    // .home_set_tit + .brand_point{ margin-top: -20rem;}
   }
 
   /* COMBINED DISCOUNT */
