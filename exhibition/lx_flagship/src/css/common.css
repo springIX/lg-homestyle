@@ -1,0 +1,121 @@
+@charset "UTF-8";
+/* Responsive */
+/* 모바일에서 레이아웃에 가둬진 박스의 너비가 풀로 가져가야 할때 */
+/* Ellipsis */
+@import url("main.css");
+html {
+  height: 100%;
+  font-size: 1.5px;
+  background-color: #F9F9F9;
+}
+@media (max-width: 780px) {
+  html {
+    font-size: 1px;
+  }
+}
+
+main {
+  background-color: #F9F9F9;
+}
+
+.lx_flagship {
+  background-color: #F4F2F2;
+  color: #111;
+  font-family: "Pretendard", sans-serif;
+  font-size: clamp(10px, 14rem, 9999rem);
+  font-weight: 400;
+  line-height: 1.4;
+  word-wrap: break-word;
+  word-break: keep-all;
+  position: relative;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-align: left;
+  letter-spacing: -0.2rem;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.lx_flagship ::-webkit-scrollbar {
+  display: none;
+}
+.lx_flagship ::placeholder {
+  color: #d6d6d6;
+}
+.lx_flagship * {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-style: normal;
+  outline: none !important;
+}
+.lx_flagship h1,
+.lx_flagship h2,
+.lx_flagship h3,
+.lx_flagship h4,
+.lx_flagship h5,
+.lx_flagship h6 {
+  font-weight: inherit;
+  font-size: inherit;
+}
+.lx_flagship table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.lx_flagship ol,
+.lx_flagship ul {
+  list-style: none;
+}
+.lx_flagship a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.lx_flagship button,
+.lx_flagship input,
+.lx_flagship select,
+.lx_flagship textarea {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: 0 none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+}
+.lx_flagship input[type=checkbox], .lx_flagship input[type=radio] {
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.lx_flagship label {
+  cursor: pointer;
+}
+.lx_flagship img,
+.lx_flagship video,
+.lx_flagship svg {
+  display: block;
+  border: none;
+  width: 100%;
+  max-width: unset;
+}
+.lx_flagship option {
+  color: inherit;
+}
+.lx_flagship section {
+  position: relative;
+}
+.lx_flagship picture {
+  display: block;
+  width: 100%;
+}
+.lx_flagship span {
+  display: block;
+}
