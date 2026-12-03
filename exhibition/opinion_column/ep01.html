@@ -1,0 +1,2461 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { margin: 0; padding: 0; }
+</style>
+</head>
+<body>
+    
+<!-- OMS 입력 부분 시작 -->
+<style>
+
+  #opinion-column-body .screen-reader-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+  }
+  
+  #opinion-column-body .screen-reader-only:focus {
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+      padding: inherit !important;
+      margin: inherit !important;
+      overflow: visible !important;
+      clip: auto !important;
+      white-space: inherit !important;
+  }
+  
+  
+  #opinion-column-body {
+      display: block;
+      padding: 0 0 0 0;
+      width: 100%;
+      margin: 0 auto;
+      color: #111;
+  }
+  
+  #opinion-column-body > main {
+      display: block;
+      padding: 0 0 0 0;
+      width: 100%;
+      margin: 0 auto;
+  }
+  
+  #opinion-column-body > main > section {
+      display: block;
+      padding: 0 0 0 0;
+      max-width: 1920px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: left;
+  }
+  
+  #opinion-column-body > main > section > .o-wrapper {
+      display: block;
+      padding: 0 30px 0 30px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+  }
+  #opinion-column-body > main > section article.o-sub-set{
+    opacity: 0;
+    transform: translateY(100px);
+    transition: all 0.6s ease-in-out;
+  }
+  #opinion-column-body > main > section article.o-sub-set.o-sub-on{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  #opinion-column-body [hidden] {
+      display: none !important;
+  }
+  
+  #opinion-column-body, #opinion-column-body *{
+      font-family: Pretendard, "맑은 고딕", "malgun gothic", 돋움, dotum, sans-serif;
+      letter-spacing: -0.5px;
+      word-break: keep-all;
+      color: #000;
+  }
+  #opinion-column-body picture,
+  #opinion-column-body img{
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+  }
+  #opinion-column-body .o-br-t {display: none;}
+  #opinion-column-body .o-br-m {display: none;}
+  #opinion-column-body .o-nowrap {white-space: nowrap;}
+  
+  
+  #opinion-column-body > main > section.opinion-kv {
+      max-width: 1920px;
+      height: 750px;
+  }
+  #opinion-column-body > main > section.opinion-kv > .o-wrapper {
+      max-width: 1920px;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner > .o-content {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 475px;
+      height: 266px;
+      margin: 0 auto;
+      background: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/kv-title-bg2.webp') no-repeat center / contain;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 70px;
+      padding: 40px 30px;
+      box-sizing: border-box;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      transition-delay: 0.3s;
+  }
+  #opinion-column-body > main > section.opinion-kv.o-on > .o-wrapper > .o-inner > .o-content {
+    opacity: 1;
+  }
+  #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner > .o-content h3 {
+      width: 217px;
+  }
+  #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner > .o-content p {
+      font-size: 14px;
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+  }
+  #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner > .o-content p strong{
+    font-weight: 700;
+    color: #fff;
+  }
+  #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner > .o-bg {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 50%;
+      width: 1920px;
+      height: 750px;
+      will-change: transform, opacity;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+  }
+  #opinion-column-body > main > section.opinion-kv.o-on > .o-wrapper > .o-inner > .o-bg {
+    opacity: 1;
+  }
+  
+  
+  
+  #opinion-column-body > main > section.opinion-profile {
+    position: relative;
+    background-color: #EDECEC;
+  }
+  #opinion-column-body > main > section.opinion-profile > .o-wrapper {
+    top:-83px;
+    z-index: 2;
+    max-width: 1620px;
+    overflow: hidden;
+    position: relative;
+    padding: 0 30px;
+    box-sizing: border-box;
+    opacity: 0;
+    transform: translateY(50px);
+    will-change: transform, opacity;   
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    transition-delay: 0.5s;
+  }
+  #opinion-column-body > main > section.opinion-profile.o-on > .o-wrapper {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  #opinion-column-body > main > section.opinion-profile > .o-wrapper > .o-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    padding: clamp(40px, 3.2292vw, 62px) clamp(40px, 4.6875vw, 90px) clamp(42px, 3.1250vw, 60px);
+    box-sizing: border-box;
+    background-color: #fff;
+  }
+  #opinion-column-body .o-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+    justify-content: space-between;
+  }
+  #opinion-column-body .o-profile .profile-content{
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+  }
+  #opinion-column-body .o-profile .profile-content .profile-copy{
+    padding-top: 8px;
+  }
+  #opinion-column-body .o-profile .profile-content .profile-copy h4{
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -1.32px;
+    margin-bottom: 16px;
+  }
+  #opinion-column-body .o-profile .profile-content .profile-copy .desc{
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+    color: #000;
+  }
+  #opinion-column-body .o-profile .profile-info {
+    text-align: center;
+  }
+  #opinion-column-body .o-profile .profile-image {
+      width: 130px;
+      height: 130px;
+      margin-bottom: 20px;
+  }
+  #opinion-column-body .o-profile .profile-info .profile-name {
+      font-size: 24px;
+      line-height: 1.4;
+      letter-spacing: 0;
+      margin-bottom: 4px;
+      font-weight: 700;
+  }
+  #opinion-column-body .o-profile .profile-info .profile-job{
+    font-size: 14px;
+    font-weight: 400;
+    color: #444;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  #opinion-column-body .o-profile .profile-caption {
+      padding: 20px 0 0;
+      border-top: 1px solid #BBBBBB;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+  }
+  #opinion-column-body .o-profile .profile-caption .profile-logo{
+    width: 81px;
+  }
+  #opinion-column-body .o-profile .profile-caption .profile-etc{
+    text-align: right;
+  }
+  #opinion-column-body .o-profile .profile-caption .profile-etc1{
+    font-size: 14px;
+    font-family: "Poppins";
+    font-weight: 700;
+    line-height: 1.2;
+    color: #444444;
+    margin-bottom: 4px;
+  }
+  #opinion-column-body .o-profile .profile-caption .profile-etc2{
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+  }
+  
+  
+  
+  #opinion-column-body > main > section.opinion-overview {
+      max-width: 1920px;
+      height: auto;
+      background-color: #EDECEC;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper {
+      max-width: 1440px;
+      height: 100%;
+      padding: 0 30px 100px;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article {
+      width:100%;
+      height: auto;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article.opinion-overview-head{
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+  }
+  
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-title h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #753020;
+      line-height: 38px;
+      padding: 0 0 6px 0;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-title h4 > span {
+      font-size: 18px;
+      font-weight: 400;
+      color: #444;
+      line-height: 22px;
+      display: inline-block;
+      letter-spacing: 0;
+      margin: 9px 0 0 24px;
+      vertical-align: top;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-title h4 > span::before{
+    content: '';
+    width: 1px;
+    height: 12px;
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #bbb;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-title p {
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.5;
+    letter-spacing: -0.96px;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-desc{
+    padding-top: 44px;
+    font-size: 17px;
+    line-height: 24px;
+    letter-spacing: 0;
+    text-align: right;
+    font-weight: 400;
+  }
+  
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article.opinion-overview-body{
+    opacity: 0;
+    transition: opacity 0.8s ease-out;
+    transition-delay: 0.3s;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article.opinion-overview-body.o-sub-on{
+    opacity: 1;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request {
+      width: 100%;
+      height: auto;
+      padding: 40px 0;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request blockquote {
+      width: 50%;
+      height: auto;
+      float: left;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request blockquote > p {
+      font-size: 32px;
+      font-weight: 600;
+      color: #111;
+      line-height: 1.5;
+      letter-spacing: -0.96px;
+      padding: 0 0 60px 0;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request > p {
+      width: 50%;
+      height: auto;
+      float: right;
+      font-size: 17px;
+      font-weight: 400;
+      color: #111;
+      line-height: 24px;
+      letter-spacing: 0;
+      padding: 0 0 60px 8.5px;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request > figure {
+      clear: both;
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request .o-request-image {
+      clear: both;
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request .o-request-image.o-parallax-bg {
+    position: relative;
+    overflow: hidden;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: calc(50% + var(--shiftX, 0px)) calc(50% + var(--shiftY, 0px));
+    will-change: background-position;
+    background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-overview-image-large.webp');
+    aspect-ratio: 1380 / 530;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request > figure > figcaption,
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request .o-request-image > figcaption {
+      position: absolute;
+      z-index: 1;
+      left: 32px;
+      top: 32px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 24px;
+      letter-spacing: 0;
+      padding: 6px 12px;
+      background-color: #753020;
+  }
+  
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-info {
+      width: 100%;
+      height: auto;
+  }
+  
+  #opinion-column-body .o-info {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 60px 0;
+  
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 24px;
+      row-gap: 0;
+  }
+  
+  #opinion-column-body .o-info li {
+      border-bottom: 1px solid #888888;
+      padding: 32px 0;
+      grid-column:auto / span 1;
+      grid-row:auto / span 1;
+  
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 0;
+      row-gap: 0;
+  }
+  
+  #opinion-column-body .o-info li:nth-child(1),
+  #opinion-column-body .o-info li:nth-child(2) {
+      border-top: 2px solid #111;
+  }
+  
+  #opinion-column-body .o-info .label {
+      grid-column: auto / span 1;
+      font-size: 16px;
+      font-weight: 600;
+      color: #111;
+      line-height: 20px;
+      letter-spacing: -0.48px;
+      white-space: nowrap;
+      display: block;
+      padding: 0 20px 0 0;
+      position: relative;
+  }
+  
+  #opinion-column-body .o-info .label::before {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      margin-right: 8px;
+      vertical-align: top;
+  }
+  
+  #opinion-column-body .o-info li:nth-child(1) .label::before {
+      background-image: url('data:image/svg+xml;utf8,<svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5002 3.70825H7.50016C5.29394 3.70825 4.8335 4.1687 4.8335 6.37492V17.5416H15.1668V6.37492C15.1668 4.1687 14.7064 3.70825 12.5002 3.70825Z" stroke="%23111111" stroke-linejoin="round"/><path d="M2.5 17.6252H17.5" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 17.5416V15.5416C12.5 14.4385 12.2698 14.2083 11.1667 14.2083H8.83333C7.73022 14.2083 7.5 14.4385 7.5 15.5416V17.5416" stroke="%23111111" stroke-linejoin="round"/><path d="M11.5 7.62524H8.5M11.5 10.6252H8.5" stroke="%23111111" stroke-linecap="round"/></svg>');
+  }
+  
+  #opinion-column-body .o-info li:nth-child(2) .label::before {
+    background-image: url('data:image/svg+xml;utf8,<svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 4.16675C11.2856 4.16675 12.5423 4.54797 13.6112 5.2622C14.6801 5.97642 15.5133 6.99159 16.0052 8.17931C16.4972 9.36703 16.6259 10.674 16.3751 11.9348C16.1243 13.1957 15.5052 14.3539 14.5962 15.2629C13.6872 16.172 12.529 16.791 11.2681 17.0419C10.0072 17.2927 8.70028 17.1639 7.51256 16.672C6.32484 16.18 5.30968 15.3469 4.59545 14.278C3.88122 13.209 3.5 11.9523 3.5 10.6667C3.49794 8.80472 4.21436 7.01369 5.5 5.66675" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 6.16675L5.5 5.66675L6 7.66675" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 7.16675V11.1667L12.6 12.4667" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  }
+  
+  #opinion-column-body .o-info li:nth-child(3) .label::before {
+    background-image: url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 8.5V11.5" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 10H8.5" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 10H14.5" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10H3.5" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 3.5H4.5C3.94772 3.5 3.5 3.94772 3.5 4.5V15.5C3.5 16.0523 3.94772 16.5 4.5 16.5H15.5C16.0523 16.5 16.5 16.0523 16.5 15.5V4.5C16.5 3.94772 16.0523 3.5 15.5 3.5Z" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 3.5V5.5" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14.5V16.5" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  }
+  
+  #opinion-column-body .o-info li:nth-child(4) .label::before {
+      background-image: url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.87018 8.18537C4.24037 8.55556 4.83617 8.55556 6.02778 8.55556C7.21938 8.55556 7.81519 8.55556 8.18537 8.18537C8.55556 7.81519 8.55556 7.21938 8.55556 6.02778C8.55556 4.83617 8.55556 4.24037 8.18537 3.87018C7.81519 3.5 7.21938 3.5 6.02778 3.5C4.83617 3.5 4.24037 3.5 3.87018 3.87018C3.5 4.24037 3.5 4.83617 3.5 6.02778C3.5 7.21938 3.5 7.81519 3.87018 8.18537Z" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.87018 16.1297C4.24037 16.4999 4.83617 16.4999 6.02778 16.4999C7.21938 16.4999 7.81519 16.4999 8.18537 16.1297C8.55556 15.7595 8.55556 15.1637 8.55556 13.9721C8.55556 12.7805 8.55556 12.1847 8.18537 11.8145C7.81519 11.4443 7.21938 11.4443 6.02778 11.4443C4.83617 11.4443 4.24037 11.4443 3.87018 11.8145C3.5 12.1847 3.5 12.7805 3.5 13.9721C3.5 15.1637 3.5 15.7595 3.87018 16.1297Z" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.1667 4.22217H16.5001" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.1667 12.1667H16.5001" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.1667 7.83325H16.5001" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.1667 15.7778H16.5001" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  }
+  
+  #opinion-column-body .o-info li:nth-child(5) .label::before {
+      background-image: url('data:image/svg+xml;utf8,<svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.1192 6.59001L16.7395 5.93109C16.4524 5.43276 16.3088 5.18359 16.0645 5.08424C15.8202 4.98488 15.5439 5.06328 14.9914 5.22008L14.0527 5.48447C13.6999 5.56582 13.3298 5.51967 13.0077 5.35417L12.7486 5.20465C12.4724 5.02774 12.2599 4.76689 12.1423 4.46029L11.8854 3.69307C11.7165 3.18536 11.6321 2.93151 11.431 2.78631C11.2299 2.64111 10.9629 2.64111 10.4288 2.64111H9.57124C9.03712 2.64111 8.77006 2.64111 8.569 2.78631C8.36795 2.93151 8.28349 3.18536 8.11459 3.69307L7.8577 4.46029C7.7401 4.76689 7.52764 5.02774 7.25143 5.20465L6.99229 5.35417C6.67017 5.51967 6.30006 5.56582 5.94729 5.48447L5.00864 5.22008C4.45608 5.06328 4.1798 4.98488 3.93551 5.08424C3.69122 5.18359 3.54765 5.43276 3.2605 5.93109L2.88082 6.59001C2.61166 7.05713 2.47708 7.29068 2.5032 7.53931C2.52932 7.78794 2.70948 7.9883 3.06981 8.38903L3.86292 9.27572C4.05676 9.52112 4.19439 9.94879 4.19439 10.3333C4.19439 10.718 4.05681 11.1456 3.86294 11.391L3.06982 12.2777C2.70949 12.6784 2.52932 12.8788 2.5032 13.1274C2.47708 13.3761 2.61166 13.6096 2.88082 14.0767L3.26049 14.7356C3.54763 15.2339 3.69122 15.4831 3.93551 15.5825C4.17981 15.6819 4.45609 15.6034 5.00866 15.4466L5.94725 15.1822C6.30009 15.1009 6.67027 15.147 6.99242 15.3126L7.25152 15.4621C7.52769 15.6391 7.7401 15.8999 7.85768 16.2064L8.11459 16.9737C8.28349 17.4814 8.36795 17.7353 8.569 17.8805C8.77006 18.0257 9.03712 18.0257 9.57124 18.0257H10.4288C10.9629 18.0257 11.2299 18.0257 11.431 17.8805C11.6321 17.7353 11.7165 17.4814 11.8854 16.9737L12.1423 16.2064C12.2599 15.8999 12.4723 15.6391 12.7485 15.4621L13.0076 15.3126C13.3297 15.147 13.6999 15.1009 14.0527 15.1822L14.9913 15.4466C15.5439 15.6034 15.8202 15.6819 16.0645 15.5825C16.3088 15.4831 16.4524 15.234 16.7395 14.7356L16.7395 14.7356L17.1192 14.0767C17.3883 13.6096 17.5229 13.3761 17.4968 13.1274C17.4707 12.8788 17.2905 12.6784 16.9302 12.2777L16.1371 11.391C15.9432 11.1456 15.8056 10.718 15.8056 10.3333C15.8056 9.94879 15.9432 9.52112 16.1371 9.27572L16.9302 8.38903C17.2905 7.9883 17.4707 7.78794 17.4968 7.53931C17.5229 7.29068 17.3883 7.05713 17.1192 6.59001Z" stroke="%23111111" stroke-linecap="round"/><path d="M12.659 10.3285C12.659 11.8154 11.4536 13.0208 9.96671 13.0208C8.4798 13.0208 7.27441 11.8154 7.27441 10.3285C7.27441 8.84161 8.4798 7.63623 9.96671 7.63623C11.4536 7.63623 12.659 8.84161 12.659 10.3285Z" stroke="%23111111"/></svg>');
+  }
+  
+  #opinion-column-body .o-info li:nth-child(6) .label::before {
+      background-image: url('data:image/svg+xml;utf8,<svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.05542 6.05615C5.05542 5.78001 4.83156 5.55615 4.55542 5.55615C4.27928 5.55615 4.05542 5.78001 4.05542 6.05615H4.55542H5.05542ZM4.05542 17.3335C4.05542 17.6096 4.27928 17.8335 4.55542 17.8335C4.83156 17.8335 5.05542 17.6096 5.05542 17.3335H4.55542H4.05542ZM4.55542 6.05615H4.05542V17.3335H4.55542H5.05542V6.05615H4.55542Z" fill="%23111111"/><path d="M8.36103 4.14014L8.17623 4.60474L8.36103 4.14014ZM10.8624 5.13509L10.6776 5.59969L10.8624 5.13509ZM10.8624 10.9355L11.0472 11.4001L10.8624 10.9355ZM4.55542 13.4442H4.05542C4.05542 13.6099 4.13755 13.7649 4.27471 13.858C4.41186 13.951 4.58621 13.9701 4.74022 13.9088L4.55542 13.4442ZM5.16976 3.48485L4.91194 3.05645L4.91194 3.05645L5.16976 3.48485ZM8.36103 4.14014L8.17623 4.60474L10.6776 5.59969L10.8624 5.13509L11.0472 4.67049L8.54583 3.67555L8.36103 4.14014ZM10.8624 10.9355L10.6776 10.4709L4.37062 12.9796L4.55542 13.4442L4.74022 13.9088L11.0472 11.4001L10.8624 10.9355ZM10.8624 5.13509L10.6776 5.59969C12.2209 6.21354 13.3252 6.65415 14.0502 7.07038C14.7912 7.49583 14.9447 7.78857 14.9447 8.03531H15.4447H15.9447C15.9447 7.20447 15.3344 6.65464 14.5481 6.20315C13.7456 5.74245 12.5588 5.27174 11.0472 4.67049L10.8624 5.13509ZM10.8624 10.9355L11.0472 11.4001C12.5588 10.7989 13.7456 10.3282 14.5481 9.86748C15.3344 9.41599 15.9447 8.86616 15.9447 8.03531H15.4447H14.9447C14.9447 8.28206 14.7912 8.57479 14.0502 9.00025C13.3252 9.41648 12.2209 9.85709 10.6776 10.4709L10.8624 10.9355ZM4.55542 6.43039H4.05542V13.4442H4.55542H5.05542V6.43039H4.55542ZM8.36103 4.14014L8.54583 3.67555C7.70103 3.33952 7.0188 3.06693 6.47104 2.9321C5.9168 2.79567 5.38768 2.77014 4.91194 3.05645L5.16976 3.48485L5.42757 3.91326C5.56617 3.82985 5.77371 3.7903 6.23203 3.90311C6.69683 4.01752 7.30307 4.25743 8.17623 4.60474L8.36103 4.14014ZM4.55542 6.43039H5.05542C5.05542 5.55379 5.05698 4.95828 5.12582 4.53202C5.19178 4.12354 5.30143 3.98917 5.42757 3.91326L5.16976 3.48485L4.91194 3.05645C4.42374 3.35025 4.22622 3.83004 4.13861 4.37259C4.05386 4.89737 4.05542 5.58977 4.05542 6.43039H4.55542Z" fill="%23111111"/></svg>');
+  }
+  
+  #opinion-column-body .o-info li:nth-child(7) .label::before {
+      background-image: url('data:image/svg+xml;utf8,<svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.4212 3.2981V4.77183M5.5791 3.2981V4.77183" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.9968 11.4045H10.0034M9.9968 14.352H10.0034M12.9409 11.4045H12.9475M7.05273 11.4045H7.05935M7.05273 14.352H7.05935" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.73682 7.72046H16.2631" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10.8457C3 7.63496 3 6.02958 3.92261 5.03212C4.84523 4.03467 6.33015 4.03467 9.3 4.03467H10.7C13.6698 4.03467 15.1548 4.03467 16.0774 5.03212C17 6.02958 17 7.63496 17 10.8457V11.2241C17 14.4349 17 16.0402 16.0774 17.0377C15.1548 18.0352 13.6698 18.0352 10.7 18.0352H9.3C6.33015 18.0352 4.84523 18.0352 3.92261 17.0377C3 16.0402 3 14.4349 3 11.2241V10.8457Z" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.36865 7.72046H16.6318" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  }
+  
+  #opinion-column-body .o-info li:nth-child(8) .label::before {
+      background-image: url('data:image/svg+xml;utf8,<svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.25 8.79179L9.82805 5.59346C10.7985 4.72598 11.2838 4.29224 11.875 4.29224C12.4662 4.29224 12.9515 4.72598 13.922 5.59346L17.5 8.79179" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.375 8.04199V17.0411M16.375 17.0411V8.04199" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="3.625" cy="11.0421" rx="1.125" ry="1.49985" stroke="%23111111"/><path d="M3.625 12.5408V17.0403" stroke="%23111111" stroke-linecap="round"/><path d="M2.5 17.0415H17.5" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.0403V14.0404C10 13.3335 10 12.9801 10.2197 12.7604C10.4393 12.5408 10.7929 12.5408 11.5 12.5408H12.25C12.9571 12.5408 13.3107 12.5408 13.5303 12.7604C13.75 12.9801 13.75 13.3336 13.75 14.0406V17.0403" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.125 10.2918H12.625M11.125 8.04199H12.625" stroke="%23111111" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  }
+  
+  #opinion-column-body .o-info .value {
+      grid-column: auto / span 1;
+      font-size: 16px;
+      font-weight: 400;
+      color: #444;
+      line-height: 20px;
+      text-align: right;
+  }
+  
+  
+  
+  #opinion-column-body .o-solution {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: row;
+      gap: 24px;
+  }
+  
+  #opinion-column-body .o-solution li {
+    display: flex;
+    flex: 1;
+    padding: 40px;
+    background-color: #fff;
+    transform: translateY(50px);
+    opacity: 0;
+    transition: all 0.5s ease-in-out;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article.o-sub-on .o-solution li:nth-child(2){
+    transition-delay: 0.2s;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article.o-sub-on .o-solution li:nth-child(3){
+    transition-delay: 0.3s;
+  }
+  #opinion-column-body > main > section.opinion-overview > .o-wrapper article.o-sub-on .o-solution li{
+    transform: translateY(0);
+    opacity: 1;
+  }
+  
+  
+  #opinion-column-body .o-solution article {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: stretch;
+      position: relative;
+      padding-top: 76px;
+  }
+  
+  #opinion-column-body .o-solution li article::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+  }
+  #opinion-column-body .o-solution li:nth-child(1) article::before {
+      background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/solution-icon-01.webp');
+  }
+  
+  #opinion-column-body .o-solution li:nth-child(2) article::before {
+      background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/solution-icon-02.webp');
+  }
+  
+  #opinion-column-body .o-solution li:nth-child(3) article::before {
+      background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/solution-icon-03.webp');
+  }
+  
+  #opinion-column-body .o-solution h4 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #000;
+      line-height: 1.4;
+      letter-spacing: -0.84px;
+      padding:0 0 10px 0;
+  }
+  
+  #opinion-column-body .o-solution p {
+      font-size: 17px;
+      font-weight: 400;
+      color: #444;
+      line-height: 24px;
+      letter-spacing: -0.3px;
+      padding:10px 0 0 0;
+  }
+  
+  
+  
+  #opinion-column-body > main > section.opinion-result {
+      max-width: 1920px;
+      position: relative;
+      padding-top: 233px;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper {
+      max-width: 100%;
+      height: 100%;
+      padding-bottom: 84px;
+      background-color: color(srgb 0.46 0.19 0.13);
+  }
+  #opinion-column-body > main > section.opinion-result::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, 0);
+      width: 100%;
+      max-width: 1920px;
+      height: 233px;
+      overflow: hidden;
+      background: #EDECEC url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-floor-plan-bg-top.webp') no-repeat center top / cover;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner {
+      width: 100%;
+      height: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner::before{
+    content: "";
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    --guide-color: rgba(255,255,255,.1);
+    --guide-w: 1px;
+    --half: calc(var(--guide-w) / 2);
+    --col: calc(100% / 3);
+    background:
+      repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(var(--col) - var(--half)),
+        var(--guide-color) calc(var(--col) - var(--half)),
+        var(--guide-color) calc(var(--col) + var(--half))
+      );
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .result-description {
+      position: relative;
+      padding: 32px 0 39px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  }
+  #opinion-column-body > main > section.opinion-result.o-on > .o-wrapper > .o-inner .result-description {
+    opacity: 1;
+    transform: translateY(0)
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .result-description h4 {
+      display:block;
+      font-size: 24px;
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.4;
+      letter-spacing: -0.72px;
+      padding: 0 0 0 10px;
+      box-sizing: border-box;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .result-description h4 > strong {
+      display:block;
+      font-size: 40px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      padding: 6px 0 0 0;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .result-description > span {
+      position: absolute;
+      right: 10px;
+      bottom: 39px;
+      display:block;
+      font-size: 20px;
+      font-weight: 500;
+      color: #fff;
+      line-height: 1.4;
+      letter-spacing: 0;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan {
+      position: relative;
+  }
+  
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image{
+    padding:0 ;
+    border-top: 1px solid rgba(255,255,255,.3);
+    border-bottom: 1px solid rgba(255,255,255,.3);
+    contain: paint; 
+    aspect-ratio: 1440 / 850;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image .floor-plan-video{
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    display:block;
+    object-fit:cover;
+    transform: translateZ(0); 
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    will-change: transform;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    opacity: 1 !important;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image .controller-wrap {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image .controller-wrap button {
+    display: none;
+    text-indent: -9999em;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image .controller-wrap button.active {
+    display: block;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image .controller-wrap button.pause {
+    background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/btn-animation-pause.svg');
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image .controller-wrap button.play {
+    background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/btn-animation-play.svg');
+  }
+  
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-meta{
+    padding: 22px 10px 0;
+    display: flex;
+    box-sizing: border-box;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-meta span{
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: rgba(255,255,255,.4)
+  }
+  
+  
+  #opinion-column-body > main > section.opinion-detail {
+      max-width: 1920px;
+      height: auto;
+      background-color: #fff;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper {
+      max-width: 1440px;
+      height: 100%;
+      padding-top: 120px;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol {
+      display: block;
+      width: 100%;
+      height: auto;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 0 0 120px 0;
+      overflow: hidden;
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li article .o-detail-images.o-parallax-bg{
+    overflow: hidden;
+    position: relative;
+    background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-01-1-v2.webp');
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    --shift: 0px;
+    --overscan: 20%;
+    background-position: calc(50% + var(--shiftX, 0px)) calc(50% + var(--shiftY, 0px));
+    background-size: cover;
+    aspect-ratio: 1380 / 570;
+    will-change: background-position;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li article.o-parallax-stage .o-parallax-sprite{
+    display: none;
+  }
+  
+  
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li article:has(.o-detail-images.o-parallax-bg) {
+    overflow: hidden; 
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content {
+      padding: 32px 20px 0 20px;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content h4 {
+      display:block;
+      font-size: 16px;
+      font-weight: 500;
+      color: #111;
+      line-height: 1.6;
+      letter-spacing: -0.48px;
+      padding: 0 0 0 0;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content h4 > span {
+      display:block;
+      font-size: 14px;
+      color: #C93A3A;
+      line-height: 1.6;
+      letter-spacing: -0.42px;
+      padding: 0 0 8px 0;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content h4 > strong {
+      display:block;
+      font-size: 24px;
+      font-weight: 700;
+      color: #111;
+      line-height: 32px;
+      letter-spacing: -0.5px;
+      padding: 2px 0 16px 0;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content p {
+      display:block;
+      font-size: 17px;
+      font-weight: 400;
+      color: #444;
+      line-height: 24px;
+      letter-spacing: -0.3px;
+      padding: 12px 0 0 0;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content p:nth-child(1) {
+      padding: 0 0 0 0;
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(1) .o-detail-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(1) .o-detail-content h4 {
+      grid-column: 1;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.5s ease-in-out;
+      transition-delay: 0.2s;
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(1) .o-detail-content .o-sub-text {
+      grid-column: 2;
+      padding-left: 16px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.5s ease-in-out;
+      transition-delay: 0.3s;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(1) article.o-sub-on .o-detail-content h4,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(1) article.o-sub-on .o-detail-content .o-sub-text{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 20px;
+      row-gap: 0;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-images:nth-child(1) {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    aspect-ratio: 676/477;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-images:nth-child(2) {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    position: relative;
+    transition-delay: 0.15s;
+    aspect-ratio: 136/155;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-images picture,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-images picture{
+    height: 100%;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-images img,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-images img{
+    object-fit: cover;
+    height: 100%;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-content {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-content h4,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-content h4{
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.5s ease-in-out;
+    transition-delay: 0.2s;
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-content .o-sub-text,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-content .o-sub-text{
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.5s ease-in-out;
+    transition-delay: 0.3s;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article.o-sub-on .o-detail-content h4,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article.o-sub-on .o-detail-content .o-sub-text,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article.o-sub-on .o-detail-content h4,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article.o-sub-on .o-detail-content .o-sub-text{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-images picture,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-images picture{
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-images:nth-child(2) picture,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-images:nth-child(2) picture {
+    transition-delay: 0.25s;
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article.o-sub-on .o-detail-images picture,
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article.o-sub-on .o-detail-images picture {
+    opacity: 1;
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol article .o-detail-images.o-hover-scale{
+    overflow: hidden;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol article .o-detail-images.o-hover-scale img{
+    transition: transform 3s ease-out;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol article .o-detail-images.o-hover-scale:hover img{
+  transform:  scale(1.05) !important;
+  }
+  
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 20px;
+      row-gap: 0;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-images:nth-child(1) {
+      grid-column: 1;
+      grid-row: 1;
+      position: relative;
+      aspect-ratio: 17/12;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-images:nth-child(2) {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      position: relative;
+      aspect-ratio: 340/387;
+  }
+  #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-content {
+      grid-column: 1;
+      grid-row: 2;
+  }
+  
+  
+  
+  
+  #opinion-column-body > main > section.opinion-tip {
+      max-width:100%;
+      height: 908px;
+      background-color: #FFFFFF;
+      transition: background-color 1.2s ease-in-out;
+  }
+  #opinion-column-body > main > section.opinion-tip.o-on {
+    background-color: #F7EDCC;
+  
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper {
+      max-width: 1920px;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content {
+      position: absolute;
+      z-index: 2;
+      top: 253px;
+      left: 50%;
+      transform: translate(-50%, 50px);
+      width: 460px;
+      height: 402px;
+      margin: 0 auto;
+      background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/expert-tip-memo-bg.webp');
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      background-position: center center;
+      text-align: center;
+      padding: 0 40px;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+  }
+  #opinion-column-body > main > section.opinion-tip.o-on > .o-wrapper > .o-inner > .o-content {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h3 {
+      position: relative;
+      display: block;
+      width: 380px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111;
+      line-height: 16px;
+      letter-spacing: 0;
+      padding: 0 0 0 0;
+      margin: 40px auto 0 auto;
+      text-align: center;
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h3::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      display: block;
+      width: 140px;
+      height: 1px;
+      background-color: #D9D9D9;
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h3::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 7px;
+      display: block;
+      width: 140px;
+      height: 1px;
+      background-color: #D9D9D9;
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h4 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #111;
+      line-height: 32px;
+      letter-spacing: -0.5px;
+      padding: 14px 0 12px 0;
+      text-align: center;
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h4 .highlight{
+    position: relative;
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h4 .highlight svg{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 6px;
+  }
+  
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content p {
+      font-size: 17px;
+      font-weight: 400;
+      color: #444;
+      line-height: 24px;
+      letter-spacing: -0.3px;
+      padding: 8px 0 0 0;
+      text-align: center;
+  }
+  #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-bg {
+      position: absolute;
+      z-index: 1;
+      top: 120px;
+      left: 50%;
+      transform: translate(-50%, 0);
+      width: 1380px;
+      height: 668px;
+      overflow: hidden;
+  
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-bg img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scale: 1;
+      transition: scale 15s ease-out;
+  }
+  
+  #opinion-column-body > main > section.opinion-tip.o-on:hover > .o-wrapper > .o-inner > .o-bg img{
+    scale: 1.1;
+  }
+  
+  
+  #opinion-column-body > main > section.opinion-product {
+      max-width: 1420px;
+      height: 624px;
+  }
+  #opinion-column-body > main > section.opinion-product > .o-wrapper {
+      max-width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-product > .o-wrapper > .o-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      padding: 80px 0;
+  }
+  #opinion-column-body > main > section.opinion-product > .o-wrapper > .o-inner > h3 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #111;
+      line-height: 38px;
+      letter-spacing: -0.5px;
+      padding: 16px 0 24px;
+      text-align: center;
+  }
+  
+  
+  
+  #opinion-column-body > main > section.opinion-banner {
+      max-width: 1440px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper {
+    padding-top: 120px;
+      max-width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner {
+      width: 100%;
+      height: 436px;
+      position: relative;
+      overflow: hidden;
+      background: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-banner-bg.webp') no-repeat center 20% / cover;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content {
+      padding: clamp(32px, 3.125vw, 60px) clamp(16px, 5vw, 96px);
+      text-align: left;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content .banner-message {
+      height: 100%;
+      box-sizing: border-box;
+  }
+  
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content .banner-message .eyebrow {
+      font-size: 18px;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      font-weight: 400;
+      margin-bottom: 8px;
+      color: #333;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content .banner-message h3{
+    font-size: 24px;
+    line-height: 36px;
+    letter-spacing: -0.5px;
+    font-weight: 500;
+    margin-bottom: 27px;
+  }
+  
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content a.o-button {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0;
+      text-decoration: none;
+      padding: 5px 16px 5px 0;
+      position: relative;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content a.o-button::after {
+      content: '';
+      background: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/icon-arrow-more.svg') no-repeat center / contain;
+      width: 12px;
+      height: 12px;
+      display: block;
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: right 0.5s;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content a.o-button:hover::after{
+    right: -3px;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-bg {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      right: 0;
+      width: 1380px;
+      height: 480px;
+  }
+  
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk {
+    margin-top: 19px;
+    width: 100%;
+    height: 199px;
+    position: relative;
+    overflow: hidden;
+    background: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-banner-mmk-bg.webp') no-repeat center right / cover;
+  }
+  
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content{
+    padding: 32px clamp(16px, 5vw, 96px);
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content .eyebrow{
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+    color: #333;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content h3{
+    font-size: 24px;
+    line-height: 36px;
+    letter-spacing: -0.5px;
+    color: #000;
+    font-weight: 500;
+    margin-bottom: 27px;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content a.o-button{
+    display: inline-block;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+    color: #111;
+    font-weight: 400;
+    text-decoration: none;
+    padding: 5px 16px 5px 0;
+    position: relative;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content a.o-button::after {
+    content: '';
+    background: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/icon-arrow-more.svg') no-repeat center / contain;
+    width: 12px;
+    height: 12px;
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: right 0.5s;
+  }
+  #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content a.o-button:hover::after{
+    right: -3px;
+  }
+  
+  
+  @media (max-width: 1379px) { 
+  
+    #opinion-column-body .o-br-p {display: none;}
+    #opinion-column-body .o-br-t {display: block;}
+    #opinion-column-body .o-br-m {display: none;}
+  
+  
+    #opinion-column-body > main > section.opinion-tip {
+        height: 668px;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper {
+        max-width: 100%;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content {
+        top: 133px;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-bg {
+        top: 0;
+    }
+  
+  
+  
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request blockquote {
+        padding-right:30px;
+    }
+  
+  
+  
+  
+  
+  
+    #opinion-column-body .o-solution {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 24px;
+        row-gap: 24px;
+    }
+  
+    #opinion-column-body .o-solution li {
+        display: block;
+        flex: none;
+    }
+  
+    #opinion-column-body .o-solution li:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+  
+    #opinion-column-body .o-solution li:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+  
+    #opinion-column-body .o-solution li:nth-child(3) {
+        grid-column: auto/ span 2;
+        grid-row: 2;
+    }
+  
+  
+  }
+  
+  @media (min-width: 768px) and (max-width: 959px) { 
+      #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-bg {
+          right: -145px;
+      }
+      #opinion-column-body .o-profile .profile-content{
+        flex-direction: column;
+        gap: 36px;
+        text-align: center;
+      }
+      #opinion-column-body .o-profile .profile-image{
+        margin: 0 auto 20px;
+      }
+      #opinion-column-body .o-profile .profile-caption{
+        align-items: flex-start;
+      }
+      #opinion-column-body > main > section.opinion-overview > .o-wrapper article.opinion-overview-head{
+        flex-direction: column;
+        text-align: center;
+      }
+      #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-desc{
+        text-align: center;
+      }
+  }
+  
+  @media (max-width: 768px) { 
+  
+    #opinion-column-body .o-br-p {display: none;}
+    #opinion-column-body .o-br-t {display: none;}
+    #opinion-column-body .o-br-m {display: block !important;}
+  
+    #opinion-column-body > main > section > .o-wrapper {
+        padding: 0 20px 0 20px;
+    }
+  
+    #opinion-column-body > main > section article.o-sub-set{
+      transform: translateY(30px);
+    }
+  
+    #opinion-column-body > main > section.opinion-kv {
+        max-width: 100%;
+        height: 530px;
+    }
+    #opinion-column-body > main > section.opinion-kv > .o-wrapper {
+        max-width: 100%;
+    }
+    #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner > .o-content {
+        width: 234px;
+        height: 216px;
+        background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/kv-title-bg_m.webp');
+        padding: 28px 20px;
+        gap: 52px;
+    }
+    #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner > .o-content h3 {
+        width: 113px;
+    }
+    #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner > .o-content p {
+        font-size: 12px;
+        letter-spacing: -0.3px;
+    }
+    #opinion-column-body > main > section.opinion-kv > .o-wrapper > .o-inner > .o-bg {
+        width: 802px;
+        height: 530px;
+        will-change: transform;
+    }
+  
+  
+  
+  
+    #opinion-column-body > main > section.opinion-profile {
+      max-width: 100%;
+    }
+    #opinion-column-body > main > section.opinion-profile > .o-wrapper {
+      padding: 0 20px;
+      top: -35px;
+    }
+    #opinion-column-body > main > section.opinion-profile > .o-wrapper > .o-inner {
+      padding: 40px 20px;
+    }
+    #opinion-column-body .o-profile {
+      gap: 28px;
+    }
+    #opinion-column-body .o-profile .profile-content{
+      flex-direction: column;
+      gap: 36px;
+      text-align: center;
+    }
+    #opinion-column-body .o-profile .profile-content .profile-copy{
+      padding-top: 0;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    #opinion-column-body .o-profile .profile-content .profile-copy h4{
+      font-size: 24px;
+      line-height: 32px;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    #opinion-column-body .o-profile .profile-content .profile-copy .desc{
+      font-size: 14px;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      color: #111;
+    }
+    #opinion-column-body .o-profile .profile-info {
+      margin: 0 auto;
+    }
+    #opinion-column-body .o-profile .profile-image {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 8px;
+    }
+    #opinion-column-body .o-profile .profile-info .profile-name{
+      font-size: 16px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin-bottom: 2px;
+      font-weight: 700;
+      font-family: 'Poppins';
+    }
+    #opinion-column-body .o-profile .profile-info .profile-job{
+      font-size: 12px;
+      line-height: 20px;
+      color: #4E4E4E;
+    }
+    #opinion-column-body .o-profile .profile-caption{
+      padding-top: 16px;
+      display: block;
+      position: relative;
+    }
+    #opinion-column-body .o-profile .profile-caption .profile-logo{
+      position: absolute;
+      left: 0;
+      top: 19px;
+      width: 48px;
+    }
+    #opinion-column-body .o-profile .profile-caption .profile-etc{
+      text-align: left;
+    }
+    #opinion-column-body .o-profile .profile-caption .profile-etc1{
+      text-align: right;
+      margin-bottom: 8px;
+      font-size: 12px;
+      width: calc(100% - 60px);
+      margin-left: auto;
+    }
+    #opinion-column-body .o-profile .profile-caption .profile-etc2{
+      font-size: 12px;
+      color: #444;
+    }
+  
+  
+  
+  
+  
+    #opinion-column-body > main > section.opinion-overview {
+        max-width: 100%;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper {
+        max-width: 100%;
+        padding: 0;
+    }
+  
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article.opinion-overview-head{
+      gap: 16px;
+      flex-direction: column;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper .opinion-overview-inner > article:nth-child(1) {
+        padding: 25px 20px 40px 20px;
+        text-align: center;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-title h4{
+      font-size: 12px;
+      line-height: 22px;
+      padding-bottom: 4px;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-title h4 > span{
+      font-size: 12px;
+      line-height: 22px;
+      letter-spacing: -0.5px;
+      margin: 0 0 0 16px;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-title h4 > span::before{
+      left: -8px;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-title p{
+      font-size: 24px;
+      line-height: 32px;
+      letter-spacing: -0.72px;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-desc{
+      padding-top: 16px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 20px;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request {
+        width: 100%;
+        height: auto;
+        padding: 0 0 0 0;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request .o-request-image.o-parallax-bg{
+      aspect-ratio: 390/200;
+      background-size: 150% auto;
+    }
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request > figure > figcaption, #opinion-column-body > main > section.opinion-overview > .o-wrapper article .o-request .o-request-image > figcaption{
+      font-size: 13px;
+      line-height: 16px;
+      padding: 6px 8px;
+      top: 20px;
+      left: 20px;
+    }
+  
+  
+    #opinion-column-body > main > section.opinion-overview > .o-wrapper .opinion-overview-inner > article:nth-child(3) {
+        padding: 40px 20px;
+    }
+  
+    #opinion-column-body .o-info {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1.5px solid #111;
+        column-gap: 20px;
+        row-gap: 32px;
+    }
+    #opinion-column-body .o-info li {
+        border-bottom: 0.5px solid #888888;
+        padding: 0 0 12px 0;
+        grid-template-columns: 1fr;
+    }
+  
+    #opinion-column-body .o-info li:nth-child(1),
+    #opinion-column-body .o-info li:nth-child(2) {
+        border-top: none;
+        padding-top:36px;
+    }
+  
+    #opinion-column-body .o-info .label {
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: -0.42px;
+        padding: 0 0 0 0;
+    }
+  
+    #opinion-column-body .o-info .label::before {
+        margin-right: 4px;
+    }
+  
+    #opinion-column-body .o-info .value {
+        font-size: 14px;
+        letter-spacing: 0;
+        text-align: left;
+        padding: 6px 0 0 0;
+    }
+  
+    #opinion-column-body .o-solution {
+        list-style: none;
+        margin: 0;
+        padding: 0 20px 40px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+  
+    #opinion-column-body .o-solution li {
+        display: flex;
+        flex: 1;
+        padding: 20px 30px 20px 30px;
+    }
+  
+    #opinion-column-body .o-solution article {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: stretch;
+        position: relative;
+        padding-top: 54px;
+    }
+  
+    #opinion-column-body .o-solution li article::before {
+        width: 42px;
+        height: 42px;
+    }
+  
+    #opinion-column-body .o-solution h4 {
+        font-size: 20px;
+        letter-spacing: -0.6px;
+        padding:0 0 4px 0;
+    }
+  
+    #opinion-column-body .o-solution p {
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0;
+        padding:8px 0 0 0;
+    }
+  
+  
+  
+    #opinion-column-body > main > section.opinion-result {
+        max-width: 100%;
+        height: 100%;
+        position: relative;
+        padding-top: calc(90/780*100%);
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper {
+        max-width: 100%;
+        height: 100%;
+        padding-bottom: 0;
+    }
+    #opinion-column-body > main > section.opinion-result::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, 0);
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        overflow: hidden;
+        background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-floor-plan-bg-top-mo.webp');
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+        aspect-ratio: 780 / 90;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner::before{
+      display: none;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .result-description {
+        position: relative;
+        padding: 20px 0 0 0;
+        text-align: center;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .result-description h4 {
+        display:block;
+        font-size: 17px;
+        font-weight: 400;
+        color: #fff;
+        line-height: 1.5;
+        letter-spacing: -0.51px;
+        padding: 0 0 0 0;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .result-description h4 > strong {
+        display:block;
+        font-size: 24px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.5;
+        letter-spacing: -0.5px;
+        padding: 0 0 0 0;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .result-description > span {
+        position: static;
+        right: auto;
+        bottom: auto;
+        display:block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #fff;
+        line-height: 17px;
+        letter-spacing: 0;
+        padding: 32px 0 12px 0;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan {
+        position: relative;
+        border-top: 1px solid rgba(255,255,255,.3);
+        padding-bottom: 45px;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-controls {
+        position: relative;
+        top: 0;
+        width:107px;
+        height:auto;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-controls button {
+        width: 51px;
+        height:28px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #897470;
+        line-height: 1;
+        letter-spacing: 0;
+        text-align: center;
+        padding: 5px 0;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-controls button.o-active {
+        color: #111;
+        background-color: #fff;
+    }
+  
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image {
+        border-top: 0;
+        aspect-ratio: 700 / 832;
+    }
+  
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image > picture {
+        width: 100%;
+        height: 100%;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image > picture > img {
+        width: 100%;
+        height: 100%;
+        margin: 0 auto;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-image .controller-wrap {
+      right: 0;
+      bottom: 10px;
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-meta{
+      padding: 4px 7px 0; 
+    }
+    #opinion-column-body > main > section.opinion-result > .o-wrapper > .o-inner .floor-plan .plan-meta span{
+      font-size: 11px;
+      color: rgba(255,255,255,.2);
+    }
+        
+  
+  
+  
+    #opinion-column-body > main > section.opinion-detail {
+        max-width: 100%;
+    }
+  
+    #opinion-column-body > main > section.opinion-detail .o-wrapper {
+        max-width: 100%;
+        padding: 60px 20px 0 20px;
+  
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li {
+        padding: 0 0 60px 0;
+        position: relative;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content {
+        padding: 28px 0 0 0;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li article.o-parallax-stage .o-parallax-sprite{
+      display: none;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li article.o-parallax-stage .o-detail-images.o-parallax-bg{
+      background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-01-1-v2-mo.webp');
+      aspect-ratio: 350 / 350;
+      background-size: 200% auto;
+      background-position: 0% center;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li article.o-parallax-stage .o-detail-images.o-parallax-bg .o-parallax-sprite {
+      position: absolute;
+      inset: 0;
+      width: 200%;
+      height: 100%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+      will-change: transform;
+    }
+     
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content{
+      padding: 28px 0 0 0;
+    }
+  
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content h4 {
+        font-size: 14px;
+        line-height: 1.4;
+        letter-spacing: -0.42px;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content h4 > span {
+        font-size: 12px;
+        font-weight: 600;
+        color: #C93A3A;
+        line-height: 14px;
+        letter-spacing: 0;
+        padding: 0 0 8px 0;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content p {
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0;
+        padding: 12px 0 0 0;
+    }
+  
+    #opinion-column-body > main > section.opinion-detail .o-wrapper.is-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      will-change: transform;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+    }
+    
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li article.o-parallax-stage .o-detail-images.o-parallax-bg{
+      background-position-x: calc(50% + var(--shiftX, 0px));
+      background-repeat: no-repeat;
+      background-size: 200% auto;
+      background-position-y: 50%;
+      will-change: background-position-x;
+    }
+  
+  
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(1) .o-detail-content .o-sub-text{
+      padding-left: 0;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li .o-detail-content p:nth-child(1) {
+        padding: 0 0 0 0;
+    }
+  
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(1) .o-detail-content {
+        display: block;
+    }
+  
+  
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article {
+        display: block;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-images img{
+      height: auto;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-images:nth-child(1) {
+      margin-bottom:12px;
+      aspect-ratio: 1/1;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(2) article .o-detail-images:nth-child(2){
+      aspect-ratio: 1/1;
+  
+    }
+  
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article {
+      display: block;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-images:nth-child(1) {
+      margin-bottom:12px;
+      aspect-ratio: 1/1;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-images:nth-child(2) {
+      aspect-ratio: 1/1;
+    }
+    #opinion-column-body > main > section.opinion-detail .o-wrapper > .o-inner > ol > li:nth-child(3) article .o-detail-images img{
+      height: auto;
+    }
+  
+  
+  
+  
+    #opinion-column-body > main > section.opinion-tip {
+        max-width:100%;
+        height: 520px;
+        background: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/expert-tip-bg_m.webp') no-repeat center top / cover;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper {
+        max-width: 100%;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content {
+        top: 50%;
+        transform: translate(-50%, -40%);
+        height: 400px;
+        background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/expert-tip-memo-bg_m.webp');
+        width: 350px;
+        padding: 40px 20px;
+        box-sizing: border-box;
+    }
+    #opinion-column-body > main > section.opinion-tip.o-on > .o-wrapper > .o-inner > .o-content{
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h3 {
+        position: relative;
+        display: block;
+        padding: 0 26px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #111;
+        line-height: 16px;
+        letter-spacing: 0;
+        padding: 0 0 0 0;
+        margin: 0 auto;
+        text-align: center;
+        box-sizing: border-box;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h3::before {
+        content: "";
+        position: relative;
+        top: 50%;
+        display: inline-block;
+        width: 100%;
+        height: 1px;
+        background-color: #D9D9D9;
+        transform: translateY(-50%);
+        flex: 1 1 0;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h3::after {
+        content: "";
+        position: relative;
+        top: 50%;
+        display: inline-block;
+        width: 100%;
+        height: 1px;
+        background-color: #D9D9D9;
+        transform: translateY(-50%);
+        flex: 1 1 0;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h3 span{
+      display: block;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content h4 {
+        padding: 12px 0;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-content p {
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: 0;
+        padding: 12px 0 0 0;
+    }
+    #opinion-column-body > main > section.opinion-tip > .o-wrapper > .o-inner > .o-bg {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 50%;
+        transform: translate(-50%, 0);
+        width: 390px;
+        height: 588px;
+        display: none;
+    }
+  
+  
+  
+  
+    #opinion-column-body > main > section.opinion-banner {
+      max-width: 100%;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper {
+      padding:40px 32px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner{
+      background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-banner-bg-mo.webp');
+      height: 220px;
+      background-position: bottom right;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content{
+      padding: 20px 18px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content .banner-message .eyebrow,
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content .banner-message .eyebrow span{
+      margin-bottom: 2px;
+      font-size: 14px;
+      line-height: 20px;
+      color: #444
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content .banner-message .eyebrow span{
+      white-space: nowrap;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content .banner-message h3{
+      font-size: 18px;
+      line-height: 1.24;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content a.o-button{
+      font-size: 12px;
+      line-height: 16px;
+      padding-right: 12px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner > .o-content a.o-button::after{
+      width: 12px;
+      height: 12px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk{
+      background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-banner-mmk-bg-mo.webp');
+      height: 136px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content{
+      padding: 20px 18px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content .banner-message .eyebrow{
+      margin-bottom: 2px;
+      font-size: 14px;
+      line-height: 20px;
+      color: #444
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content .banner-message h3{
+      font-size: 18px;
+      line-height: 1.24;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content a.o-button{
+      font-size: 12px;
+      line-height: 16px;
+      padding-right: 12px;
+    }
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner-mmk .o-content a.o-button::after{
+      width: 12px;
+      height: 12px;
+    }
+  
+  
+    #opinion-column-body > main > section.opinion-product {
+      max-width: 100%;
+      height: 402px;
+    }
+    #opinion-column-body > main > section.opinion-product > .o-wrapper > .o-inner{
+      padding: 40px 0;
+    }
+    #opinion-column-body > main > section.opinion-product > .o-wrapper > .o-inner > h3 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #111;
+      line-height: 30px;
+      letter-spacing: -0.5px;
+      padding: 0;
+      text-align: left;
+    }
+  
+  
+  
+  
+  }
+  
+  @media (min-width: 520px) and (max-width: 768px) { 
+    #opinion-column-body > main > section.opinion-banner > .o-wrapper > .o-inner{
+      background-image: url('https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-banner-bg.webp');
+      background-position: bottom center;
+    }
+  }
+  
+  
+</style>
+
+<div id="opinion-column-body">
+
+    <main>
+        <h2 class="screen-reader-only">오피니언 칼럼</h2>
+
+        <section class="opinion-kv" aria-labelledby="main-heading">
+            <div class="o-wrapper">
+                <div class="o-inner">
+                    <div class="o-content">
+                        <h3 id="main-heading"><img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/kv-title.webp" alt="Opinion Column"></h3>
+                        <p>
+                        <strong>오피니언 칼럼</strong>은 공간을 단순히 아름답게 꾸미는 것을 넘어 실제 삶의 방식과
+                        동선, 가전의 조화를 함께 설계하는 전문가의 시선을 담은 시리즈입니다.
+                        </p>
+                    </div>
+                    <div class="o-bg o-parallax">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-kv_m.webp">
+                            <img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/opinion-kv.webp" alt="MMK JW04 프로젝트 키친 - 알파룸 확장으로 개방감을 더한 조화로운 주방 공간" role="img">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="opinion-profile" aria-labelledby="profile-heading">
+        <div class="o-wrapper">
+            <div class="o-inner">
+                <h3 id="profile-heading" class="screen-reader-only">작성자 프로필</h3>
+                <div class="o-profile">
+                    <div class="profile-content">
+                    <div class="profile-copy">
+                        <h4>알파룸 확장으로 공간의 <br>개방감을 더한 조화로운 키친</h4>
+                        <p class="desc">다양한 색감이 균형 있게 녹아든 MMK의 JW04 프로젝트 키친. <br class="o-br-p"><br class="o-br-t">
+                        기존 마루와 자연스럽게 이어지며 산뜻함과 안정감을 동시에 담아낸, <br class="o-br-p"><br class="o-br-t">
+                        세련되고 생동감 있는 공간을 만나보세요.</p>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-image">
+                            <img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/designer-profile.webp" alt="MMK 키친 디자이너 유채빈 프로필 사진" loading="lazy" role="img">
+                        </div>
+                        <p class="profile-name">유채빈</p>
+                        <p class="profile-job">MMK 키친 디자이너</p>
+                    </div>
+                    </div>
+                    <div class="profile-caption">
+                    <div class="profile-logo"><img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/logo-mmk.webp" alt="MMK"></div>
+                    <div class="profile-etc">
+                        <p class="profile-etc1">Museum of Modern Kitchen</p>
+                        <p class="profile-etc2">우리의 관계 속에서 소중하고 가치 있는 시간이 쌓여가길 바라며 주방의 본질에 집중해 사려 깊은 키친 컬처를 디자인합니다.</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+
+        <section class="opinion-overview opinion-parallax-wrap" aria-labelledby="overview-heading">
+            <div class="o-wrapper">
+                <div class="opinion-overview-inner">
+
+                    <article class="opinion-overview-head o-sub-set">
+                        <h3 id="overview-heading" class="screen-reader-only">프로젝트 정보</h3>
+                        <div class="o-title">
+                            <h4>메이플 자이 110m² <span>MMK JW04-Project</span></h4>
+                            <blockquote>
+                                <p>
+                                “주방이 지금보다 <span class="o-nowrap">더 개방감 있게</span> <br>
+                                    바뀌었으면 좋겠어요.”
+                                </p>
+                            </blockquote>
+                        </div>
+                        <div class="o-desc">
+                        클라이언트는 여러 레이아웃을 구상하고 계셨지만, <br class="o-br-p"><br class="o-br-t">
+                        공통적으로 탁 트인 구조를 원하셨습니다.<br>
+                        <br>
+                        그 방향을 바탕으로 효율적인 동선과 수납을 갖춘 형태로 발전시켰고, <br class="o-br-p"><br class="o-br-t">
+                        우드와 컬러를 조화롭게 사용해 시각적으로 확장감이 느껴지면서도 <br class="o-br-p"><br class="o-br-t">
+                        기존 공간과 어울리도록 진행했습니다.
+                        </div>
+                    </article>
+
+                    <article class="opinion-overview-body">
+                        <h4 class="screen-reader-only">클라이언트 요구사항</h4>
+                        <div class="o-request">
+                            <div class="o-request-image o-parallax-bg">
+                                <figcaption>Before Layout</figcaption>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="o-sub-set">
+                        <h4 class="screen-reader-only">시공 정보</h4>
+                        <ul class="o-info">
+                            <li>
+                                <span class="label">공간 유형</span>
+                                <span class="value">아파트 / 메이플자이</span>
+                            </li>
+                            <li>
+                                <span class="label">공사 기간</span>
+                                <span class="value">2일</span>
+                            </li>
+                            <li>
+                                <span class="label">공급 면적</span>
+                                <span class="value">110m² (약 30평형)</span>
+                            </li>
+                            <li>
+                                <span class="label">키친 타입</span>
+                                <span class="value">에센셜 컬러+에센셜 우드+세라믹 12T</span>
+                            </li>
+                            <li>
+                                <span class="label">시공 범위</span>
+                                <span class="value">키친 공사</span>
+                            </li>
+                            <li>
+                                <span class="label">공사 유형</span>
+                                <span class="value">입주 전 키친 부분공사</span>
+                            </li>
+                            <li>
+                                <span class="label">시공 월</span>
+                                <span class="value">2025년 8월</span>
+                            </li>
+                            <li>
+                                <span class="label">주거 형태</span>
+                                <span class="value">1인 가구</span>
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article>
+                        <h4 class="screen-reader-only">해결방안 요약</h4>
+                        <ol class="o-solution" role="list">
+                            <li>
+                                <article>
+                                    <h4>공간 확장으로 <br>동선과 수납을 모두 해결</h4>
+                                    <p>기존 주방은 옆에 붙은 알파룸 때문에 공간이 좁고, 동선이 자연스럽지 않았습니다.</p>
+                                    <p>알파룸을 과감히 철거해 주방 영역으로 확장하고, 냉장고를 싱크 가까이 재배치해 동선을 정돈하고자 했습니다. 수납 공간이 넉넉해지고, 부분 인테리어임에도 전체적으로 연결감 있고 완성도 높은 주방으로 완성될 수 있도록 진행하였습니다.</p>
+                                </article>
+                            </li>
+                            <li>
+                                <article>
+                                    <h4>기존 가전과 조화되는 <br>컬러와 재질 선택</h4>
+                                    <p>클라이언트는 가전을 추가로 구매하기보다는 신축아파트의 옵션 가전을 그대로 사용하기를 원하셨어요.</p>
+                                    <p>이에 따라 차분하고 세련된 컬러 조합을 베이스로, 빌트인 가전의 톤과 자연스럽게 어우러지는 포인트 컬러와 소재를 선택했습니다. 덕분에 새로운 주방과 기존 가전이 이질감 없이 하나의 공간처럼 연결될 수 있었습니다.</p>
+                                </article>
+                            </li>
+                            <li>
+                                <article>
+                                    <h4>차분한 베이스 위에 <br>다채로운 요소의 결합</h4>
+                                    <p>전체적으로는 안정감 있는 컬러를 바탕으로 구성하되, 다양한 포인트 컬러와 작은 타일, 질감이 다른 소재들을 함께 사용해 리듬감과 생동감을 살리고자 했습니다.</p>
+                                    <p>세련된 차분함 속에서도 포인트가 되는 개성과 공간의 디테일이 조화롭게 드러나는 주방이 완성될 수 있었습니다.</p>
+                                </article>
+                            </li>
+                        </ol>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="opinion-result" aria-labelledby="result-heading">
+            <div class="o-wrapper">
+                <div class="o-inner">
+                    <h3 id="result-heading" class="screen-reader-only">프로젝트 결과</h3>
+                    <div class="o-content">
+                        <div class="result-description">
+                            <h4>메탈과 컬러가 어우러진 조화로운 키친 <strong>전문가의 디테일로 완성된 공간</strong></h4>
+                            <span>FLOOR PLAN</span>
+                        </div>
+                        <figure class="floor-plan">
+                            <div class="plan-image">
+                            <video class="floor-plan-video" muted playsinline loop preload="none" loading="lazy" aria-hidden="true">
+                                <source src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/result-floor-plan-mo.mp4" type="video/mp4" media="(max-width: 768px)">
+                                <source src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/result-floor-plan.mp4" type="video/mp4" media="(min-width: 769px)">
+                            </video>    
+                            <div class="controller-wrap wa-btn">
+                                <button class="active pause"
+                                    data-contents="주방 리모델링 전·후 평면도 변화: 알파룸 철거, 냉장고 재배치, 동선 단순화, 수납 확대 과정을 보여주는 영상"
+                                    aria-label="영상 일시정지"
+                                    aria-controls="result-floor-plan-video"
+                                    data-play-text="관련 영상 재생"
+                                    data-pause-text="영상 일시정지"
+                                    data-link-area="opinion-result_video_controls"
+                                    data-link-name="result-floor-plan.mp4">
+                                영상 일시정지
+                            </button>
+                            </div>                          
+                            </div>
+                            <div class="plan-meta">
+                            <span class="meta-item">MMK</span>
+                            <span class="meta-item">JW04</span>
+                            <span class="meta-item">Project</span>
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="opinion-detail opinion-parallax-wrap" aria-labelledby="detail-heading" data-alt-dir="alternate">
+            <div class="o-wrapper">
+                <div class="o-inner">
+                    <h3 id="detail-heading" class="screen-reader-only">프로젝트 결과 상세</h3>
+                    <ol class="o-content" role="list">
+                        <li>
+                            <article class="o-parallax-stage">
+                            <div class="o-detail-images o-parallax-bg" data-strength-x="0.65" data-strength-x-mobile="1">
+                                <!-- <div class="o-parallax-only-mo o-br-m">
+                                <img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-01-1-v2-mo.webp" alt="">
+                                </div> -->
+                            </div>
+                            <div class="o-detail-content">
+                                <h4><span>Detail 01.</span> 인테리어에 완벽히 스며든 가전 <strong>디자인의 연장선이 된 <br class="o-br-m"><span class="o-nowrap">LG 빌트인 가전</span></strong></h4>
+                                <div class="o-sub-text">
+                                    <p>
+                                        메탈 소재의 냉장고와 김치냉장고, 그리고 그레이톤의 식기세척기를 <br class="o-br-p">
+                                        별도의 가림 없이 자연스럽게 어우러지도록 배치했습니다.
+                                    </p>
+                                    <p>
+                                        LG 오브제컬렉션의 세련된 컬러감과 깔끔한 마감 덕분에 가전이 <br class="o-br-p">
+                                        단순한 기능적 요소를 넘어 인테리어의 일부로 작용하도록 구성했습니다. <br class="o-br-p">
+                                        소재와 톤을 세심하게 맞춘 결과, 주방 전체의 통일감이 한층 강화되었습니다.
+                                    </p>
+                                </div>
+                            </div>
+                            </article>
+                        </li>
+
+                        <li>
+                            <article>
+                                <figure class="o-detail-images o-hover-scale">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-02-1_m.webp">
+                                        <img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-02-1.webp" alt="작은 타일로 마감된 벽면과 포인트 컬러가 적용된 주방 디테일" loading="lazy">
+                                    </picture>
+                                </figure>
+                                <figure class="o-detail-images o-hover-scale">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-02-2_m.webp">
+                                        <img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-02-2.webp" alt="아보카도 그린, 라임 옐로우, 토마토 레드 포인트 컬러가 조화롭게 배치된 주방 공간" loading="lazy">
+                                    </picture>
+                                </figure>
+                                <div class="o-detail-content">
+                                    <h4><span>Detail 02.</span> 취향을 담은 포인트의 조합 <strong>작은 디테일들이 만든 일체감</strong></h4>
+                                    <div class="o-sub-text">
+                                        <p>
+                                            바닥과 벽은 모두 작은 타일로 마감해 질감의 재미를 더했고, <br class="o-br-p">
+                                            Avocado green, Lime yellow, Tomato red 세 가지 포인트 컬러를 활용해 <br class="o-br-p">
+                                            경쾌한 리듬감을 주었습니다. 손잡이, 마감, 컬러 조합까지 사용자의 취향을 <br class="o-br-p">
+                                            세심하게 반영하면서도 전체적인 조화를 잃지 않도록 설계했습니다.
+                                        </p>
+                                        <p>
+                                            결과적으로, 각 요소가 개성을 지니면서도 기존 마루와도 <br class="o-br-p">
+                                            조화롭게 연결된 완성도 높은 공간으로 완성되었습니다.
+                                        </p>
+                                    </div>
+                                </div>
+                            </article>
+                        </li>
+
+                        <li>
+                            <article>
+                                <figure class="o-detail-images o-hover-scale">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-03-1_m.webp">
+                                        <img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-03-1.webp" alt="세라믹 상판과 오렌지 오크 하부로 구성된 주방 아일랜드 클로즈업" loading="lazy">
+                                    </picture>
+                                </figure>
+                                <figure class="o-detail-images o-hover-scale">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-03-2_m.webp">
+                                        <img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/detail-03-2.webp" alt="내추럴 모던 무드의 주방 아일랜드와 주변 공간 전체 모습" loading="lazy">
+                                    </picture>
+                                </figure>
+                                <div class="o-detail-content">
+                                    <h4><span>Detail 03.</span> 수납과 분위기를 함께 살린 아일랜드 <strong>내추럴 모던 무드의 중심</strong></h4>
+                                    <div class="o-sub-text">
+                                        <p>
+                                            세라믹 상판과 오렌지 오크 하부의 조합으로 내추럴하면서도 <br class="o-br-p">
+                                            모던한 무드를 완성했습니다.
+                                        </p>
+                                        <p>
+                                            아일랜드 내부에는 넉넉한 수납 공간을 확보해 실용성을 더하고, <br class="o-br-p">
+                                            핸들은 스테인리스 절곡판으로 단정하게 마감했습니다. <br>
+                                            기존 마루와 주방 전체의 톤을 이어주면서도 소가전을 깔끔하게 수납해 <br class="o-br-p">
+                                            집 전체 분위기와의 통일감과 활용도를 높였습니다.
+                                        </p>
+                                    </div>
+                                </div>
+                        </article>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="opinion-tip" aria-labelledby="tip-heading">
+            <div class="o-wrapper">
+                <div class="o-inner">
+                    <div class="o-content">
+                        <h3 id="tip-heading"><span>Expert's Tip</span></h3>
+                        <h4>부분 인테리어, <br>전체와의 조화 속 <span class="highlight">포인트<svg width="75" height="51" viewBox="0 0 75 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path id="circlePath"
+                            d="M66.0448 32.4897
+                                C64.9869 32.7366 53.5092 33.6593 48.8985 34.2094
+                                C44.2878 34.7595 36.1563 35.6053 29.9405 35.8251
+                                C23.7247 36.0449 19.671 35.6131 16.6332 35.1549
+                                C8.81832 33.976 6.24329 32.256 4.43246 31.1159
+                                C3.73741 30.6783 0.946468 27.6463 1.27724 24.4283
+                                C0.979209 17.2963 9.85237 11.4088 14.3262 9.35649
+                                C36.4124 -0.676196 55.6452 1.03523 61.895 2.00823
+                                C67.2819 2.84691 71.0819 5.41894 72.6805 9.4236
+                                C74.7692 14.7647 70.6306 19.25 68.061 21.75
+                                C65.4913 24.25 60.0437 27.7115 56.6624 29.5291
+                                C43.8296 36.4271 35.0709 39.0568 27.4076 42.1413
+                                C19.7443 45.2258 10.9368 47.7739 4.43246 49.25"
+                            stroke="#C93A3A"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            fill="none"
+                        />
+                        </svg></span> 만들기</h4>
+                        
+                        
+                        <p>부분 인테리어를 진행할 때는 기존 공간과 새로 시공한 영역의 분위기가 다를까 고민이 되기 마련이죠.</p>
+                        <p>이럴 땐 전체의 베이스 톤(우드, 화이트 등)은 유지하되, 소재나 컬러를 다양하게 활용해 포인트를 만들어보세요. <br class="o-br-p"><br class="o-br-t">큰 영역이 부담스럽다면 톡톡 튀는 컬러의 조명이나 <br class="o-br-p"><br class="o-br-t">소품을 활용해 분위기에 변화를 주는 것도 <br class="o-br-m">좋은 방법입니다.</p>
+                        <p>작은 면적이라도 공간의 인상이 새로워지고, <br>주방이 집 안의 중심이 될 수 있습니다.</p>
+                    </div>
+                    <div class="o-bg">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/expert-tip-bg.webp">
+                            <img src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/images/expert-tip-bg.webp" alt="전문가 팁 배경 이미지 - 부분 인테리어 디자인 가이드" loading="lazy" role="img">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="opinion-banner" aria-labelledby="banner-heading">
+            <div class="o-wrapper">
+                <div class="o-inner">
+                    <div class="o-content">
+                        <div class="banner-message">
+                        <p class="eyebrow">우리 집의 무드, 나의 라이프를 바꾸는 <span>가장 빠른 방법</span></p>
+                        <h3 id="banner-heading">Home Style에서 만나보세요.</h3>
+                        <a href="https://homestyle.lge.co.kr/interior?tab=EXPERT_STYLE" class="o-button" >더 알아보기</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="o-inner-mmk">
+                <div class="o-content">
+                    <div class="banner-message">
+                        <p class="eyebrow">공간의 흐름과 디자인의 디테일까지</p>
+                        <h3 id="banner-heading">나만의 취향으로 완성되는 <br class="o-br-m">MMK 키친</h3>
+                        <a href="https://homestyle.lge.co.kr/brand/detail?brandId=2500000105#0" class="o-button" >MMK브랜드샵 가기</a>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+
+    </main>
+
+</div>
+
+<script src="https://www.lge.co.kr/home_style_pages/2025/11/opinion-column/src/js/opinion-column.js"></script>
+<!-- OMS 입력 부분 끝 -->
+
+</body>
+</html>
