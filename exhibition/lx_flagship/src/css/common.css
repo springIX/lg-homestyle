@@ -40,6 +40,9 @@ main {
 .lx_flagship ::-webkit-scrollbar {
   display: none;
 }
+.lx_flagship ::-moz-placeholder {
+  color: #d6d6d6;
+}
 .lx_flagship ::placeholder {
   color: #d6d6d6;
 }

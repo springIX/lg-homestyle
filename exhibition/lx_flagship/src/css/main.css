@@ -40,7 +40,8 @@
   top: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .lx_flagship .flex {
   display: flex;
@@ -136,6 +137,7 @@
   margin-bottom: 40rem;
 }
 .lx_flagship section#floor_guide .floor_guide_overview .overview_txt ul {
+  width: -moz-max-content;
   width: max-content;
   margin: 0 auto;
   max-width: 100%;

@@ -266,6 +266,23 @@
   color: #444;
   border: 1px solid #ccc;
 }
+.opinion_column .credit_list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 10px 0 20px;
+  color: #666666;
+  font-size: 10rem;
+  text-align: center;
+  word-break: keep-all;
+}
+.opinion_column .credit_list > li {
+  display: inline;
+}
+.opinion_column .credit_list > li + li::before {
+  content: "·";
+  margin: 0 8px;
+}
 .opinion_column {
   /* //PUBLIC PUBLIC PUBLIC PUBLIC PUBLIC PUBLIC */
 }
@@ -1124,10 +1141,10 @@
 .opinion_column.ep12 #key_visual .img_box img {
   clip-path: polygon(0 0, calc(100% - 57rem) 0, 100% 57rem, 100% 100%, 0 100%);
 }
-.opinion_column.ep12 .const_details_img {
+.opinion_column.ep12 #construction_info .const_details_img {
   aspect-ratio: 350/360;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_photo {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_photo {
   position: absolute;
   width: 100%;
   max-width: none;
@@ -1135,52 +1152,52 @@
   left: 0;
   top: 0;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_overlay {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_overlay {
   position: absolute;
   inset: 0;
   opacity: 1;
   transition: opacity 1.2s ease 0.4s;
 }
-.opinion_column.ep12 .const_details_img.ep12_const_pending .ep12_const_overlay {
+.opinion_column.ep12 #construction_info .const_details_img.ep12_const_pending .ep12_const_overlay {
   opacity: 0;
   transition: none;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_shape, .opinion_column.ep12 .const_details_img .ep12_const_marker {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_shape, .opinion_column.ep12 #construction_info .const_details_img .ep12_const_marker {
   position: absolute;
   max-width: none;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_shape:nth-child(1) {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_shape:nth-child(1) {
   left: 0;
   top: 61.94%;
   width: 29.71%;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_shape:nth-child(2) {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_shape:nth-child(2) {
   left: 24%;
   top: 72.22%;
   width: 53.14%;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_shape:nth-child(3) {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_shape:nth-child(3) {
   left: 67.1%;
   top: 23.89%;
   width: 34%;
   height: 61.2%;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_marker {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_marker {
   width: 11.43%;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_marker.one {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_marker.one {
   left: 3.71%;
   top: 53.61%;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_marker.two {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_marker.two {
   left: 34.57%;
   top: 83.89%;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_marker.three {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_marker.three {
   left: 62%;
   top: 26.67%;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_label {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_label {
   position: absolute;
   color: #fff;
   font-size: clamp(8px, 12rem, 9999rem);
@@ -1190,50 +1207,50 @@
   text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
   white-space: nowrap;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_label.one {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_label.one {
   left: 15.14%;
   top: 56.67%;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_label.two {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_label.two {
   left: 46%;
   top: 86.94%;
 }
-.opinion_column.ep12 .const_details_img .ep12_const_label.three {
+.opinion_column.ep12 #construction_info .const_details_img .ep12_const_label.three {
   left: 73.43%;
   top: 28.06%;
 }
 @media (prefers-reduced-motion: reduce) {
-  .opinion_column.ep12 .const_details_img .ep12_const_overlay {
+  .opinion_column.ep12 #construction_info .const_details_img .ep12_const_overlay {
     transition: none;
   }
 }
-.opinion_column.ep12 #living_room .expert_comment .radius_box {
+.opinion_column.ep12 #space_detail .expert_comment .radius_box {
   background: #f6f6f6;
 }
-.opinion_column.ep12 #living_room .expert_comment .dqm {
+.opinion_column.ep12 #space_detail .expert_comment .dqm {
   width: 22rem;
 }
-.opinion_column.ep12 #living_room .expert_comment .txt_box .lao {
+.opinion_column.ep12 #space_detail .expert_comment .txt_box .lao {
   display: block;
   margin-top: 20rem;
   font-size: 12rem;
   line-height: 1.5;
   font-weight: 400;
 }
-.opinion_column.ep12 #living_room .expert_comment .txt_box strong {
+.opinion_column.ep12 #space_detail .expert_comment .txt_box strong {
   display: block;
   font-size: 14rem;
   line-height: 1.5;
 }
-.opinion_column.ep12 .product_list .pd_txt .ep12_product_link {
+.opinion_column.ep12 #space_detail .product_list .pd_txt .ep12_product_link {
   display: block;
   font-size: 14rem;
   line-height: 1.5;
 }
-.opinion_column.ep12 .product_list .pd_txt .ep12_product_link::after {
+.opinion_column.ep12 #space_detail .product_list .pd_txt .ep12_product_link::after {
   content: none;
 }
-.opinion_column.ep12 .product_list .pd_txt .ep12_product_link .ep12_product_arrow {
+.opinion_column.ep12 #space_detail .product_list .pd_txt .ep12_product_link .ep12_product_arrow {
   display: inline-block;
   width: 16rem;
   height: 16rem;
@@ -1241,11 +1258,6 @@
   margin-bottom: 2rem;
   vertical-align: middle;
 }
-/* Ep.10 key visual */
-
-
-
-
 
 .opinion_column.ep9 #key_visual_ty_img.ep10_kv {
   position: relative;
@@ -1277,10 +1289,12 @@
 .opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__labels .left {
   margin: 0;
   font-size: 3.3333cqw;
+  font-family: "Lao MN";
 }
 .opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__labels .right {
   margin: 0;
   font-size: 3.3333cqw;
+  font-family: "Lao MN";
   display: flex;
   align-items: center;
   gap: 1.0256cqw;
@@ -1290,25 +1304,81 @@
   height: 2.5641cqw;
   background: #444;
 }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__title { position: absolute; left: 5.128%; top: 12.727%; width: 89.744%; height: 16.061%; margin: 0; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__title img { display: block; width: 100%; height: auto; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo { position: absolute; width: 43.846%; overflow: hidden; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo img { position: absolute; max-width: none; height: auto; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--one { left: 5.128%; top: 33.939%; height: 22.727%; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--one img { width: 149.708%; left: -16.959%; top: -29.333%; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--two { left: 5.128%; top: 57.879%; height: 30.303%; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--two img { width: 177.193%; left: -18.129%; top: -42.5%; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--three { left: 51.026%; top: 45.758%; height: 30.303%; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--three img { width: 100%; left: 0; top: -16%; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--four { left: 51.026%; top: 77.273%; height: 22.727%; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--four img { width: 140.936%; left: -9.942%; top: -7.333%; }
-.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__description { position: absolute; left: 5.128%; bottom: 3.03%; margin: 0; font-size: 3.0769cqw; font-weight: 600; line-height: 1.4; letter-spacing: -0.03em; }
-
-/* EP11 key visual */
-
-
-
-
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__title {
+  position: absolute;
+  left: 5.128%;
+  top: 12.727%;
+  width: 89.744%;
+  height: 16.061%;
+  margin: 0;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__title img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo {
+  position: absolute;
+  width: 43.846%;
+  overflow: hidden;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--one {
+  left: 5.128%;
+  top: 33.939%;
+  clip-path: polygon(0 0, 49.7% 0, 100% 18.76%, 100% 100%, 0 100%);
+  height: 22.727%;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--one img {
+  width: 149.708%;
+  left: -16.959%;
+  top: -29.333%;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--two {
+  left: 5.128%;
+  top: 57.879%;
+  height: 30.303%;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--two img {
+  width: 177.193%;
+  left: -18.129%;
+  top: -42.5%;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--three {
+  left: 51.026%;
+  top: 45.758%;
+  clip-path: polygon(0 18.76%, 50% 0, 100% 18.76%, 100% 100%, 0 100%);
+  height: 30.303%;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--three img {
+  width: 100%;
+  left: 0;
+  top: -16%;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--four {
+  left: 51.026%;
+  top: 77.273%;
+  height: 22.727%;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__photo--four img {
+  width: 140.936%;
+  left: -9.942%;
+  top: -7.333%;
+}
+.opinion_column.ep9 #key_visual_ty_img.ep10_kv .ep10_kv__description {
+  position: absolute;
+  left: 5.128%;
+  bottom: 3.03%;
+  margin: 0;
+  font-size: 3.0769cqw;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
 
 .opinion_column.ep11 #key_visual_ty_img.ep11_kv {
   position: relative;
@@ -1340,10 +1410,12 @@
 .opinion_column.ep11 #key_visual_ty_img.ep11_kv .ep11_kv__labels .left {
   margin: 0;
   font-size: 3.3333cqw;
+  font-family: "Lao MN";
 }
 .opinion_column.ep11 #key_visual_ty_img.ep11_kv .ep11_kv__labels .right {
   margin: 0;
   font-size: 3.3333cqw;
+  font-family: "Lao MN";
   display: flex;
   align-items: center;
   gap: 1.0256cqw;

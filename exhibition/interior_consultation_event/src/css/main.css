@@ -40,7 +40,8 @@
   top: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .interior_consultation_event .flex {
   display: flex;
@@ -638,7 +639,8 @@
 .interior_consultation_event.lx_261124 #case_gallery .case_images > img {
   width: 100%;
   aspect-ratio: 350/260;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .interior_consultation_event.lx_261124 #case_gallery .case_pair {
   display: flex;
@@ -647,7 +649,8 @@
 .interior_consultation_event.lx_261124 #case_gallery .case_pair img {
   width: calc((100% - 2rem) / 2);
   aspect-ratio: 174/154;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .interior_consultation_event.lx_261124 #case_gallery .dot_dsc {
   margin-top: 16rem;
