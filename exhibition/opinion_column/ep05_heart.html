@@ -3123,6 +3123,33 @@
     }
 }
 
+#opinion-column-body .credit_list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px 0 0 0;
+  color: #666666 !important;
+  font-size: 13px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+#opinion-column-body .credit_list > li {
+  display: inline;
+  color: #666666 !important;  
+  font-size: 13px;  
+}
+
+#opinion-column-body .credit_list > li + li::before {
+  content: "·";
+  margin: 0 8px;
+}
+
+#opinion-column-body time {
+  color: #666666 !important;
+  font-size: 13px;  
+}  
+
 </style>
 
 <div id="opinion-column-body">
@@ -3190,6 +3217,11 @@
                     </div>
                   </div>
               </div>
+            <ul class="credit_list">
+                <li>발행일 <time datetime="2026-05-21">2026.05.21</time></li>
+                <li>글 LG전자 홈스타일</li>
+                <li>감수 조희선</li>
+            </ul>               
           </div>
         </section>
 
