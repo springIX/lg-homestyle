@@ -556,6 +556,65 @@
   }
 }
 
+
+// EP10 전용 (클래스명 ep9 유지, ep10로 구분)
+.opinion_column.ep9 {
+  #key_visual_ty_img.ep10_kv {
+    position: relative; width: 100%; container-type: inline-size; aspect-ratio: 390 / 660; overflow: hidden; background: #1d1519 url("../images/ep10/kv_bg.png") 54.6% 47.2% / 183.59% auto no-repeat; color: #d45648;
+    .ep10_kv__labels {
+      position: absolute; top: 3.03%; left: 5.128%; right: 5.128%; display: flex; justify-content: space-between; align-items: center; font-family: "Lao MN"; font-weight: 500; font-size: 3.3333cqw; line-height: 1.5; letter-spacing: -0.02em;
+      p { font-family: "Lao MN"; line-height: 1.5; }
+      .left { margin: 0; font-size: 3.3333cqw; font-family: "Lao MN"; }
+      .right { margin: 0; font-size: 3.3333cqw; font-family: "Lao MN"; display: flex; align-items: center; gap: 1.0256cqw; }
+      .right span { width: 0.2564cqw; height: 2.5641cqw; background: #444; }
+    }
+    .ep10_kv__title {
+      position: absolute; left: 5.128%; top: 12.727%; width: 89.744%; height: 16.061%; margin: 0;
+      img { display: block; width: 100%; height: auto; }
+    }
+    .ep10_kv__photo {
+      position: absolute; width: 43.846%; overflow: hidden;
+      img { position: absolute; max-width: none; height: auto; }
+      &--one { left: 5.128%; top: 33.939%; clip-path: polygon(0 0, 49.7% 0, 100% 18.76%, 100% 100%, 0 100%); height: 22.727%; }
+      &--one img { width: 149.708%; left: -16.959%; top: -29.333%; }
+      &--two { left: 5.128%; top: 57.879%; height: 30.303%; }
+      &--two img { width: 177.193%; left: -18.129%; top: -42.5%; }
+      &--three { left: 51.026%; top: 45.758%; clip-path: polygon(0 18.76%, 50% 0, 100% 18.76%, 100% 100%, 0 100%); height: 30.303%; }
+      &--three img { width: 100%; left: 0; top: -16%; }
+      &--four { left: 51.026%; top: 77.273%; height: 22.727%; }
+      &--four img { width: 140.936%; left: -9.942%; top: -7.333%; }
+    }
+    .ep10_kv__description { position: absolute; left: 5.128%; bottom: 3.03%; margin: 0; font-size: 3.0769cqw; font-weight: 600; line-height: 1.4; letter-spacing: -0.03em; }
+  }
+}
+
+// EP11 전용
+.opinion_column.ep11 {
+  #key_visual_ty_img.ep11_kv {
+    position: relative; width: 100%; container-type: inline-size; aspect-ratio: 390 / 660; overflow: hidden; background: #ececea; color: #1d314b;
+    .ep11_kv__labels {
+      position: absolute; top: 3.03%; left: 5.128%; right: 5.128%; display: flex; justify-content: space-between; align-items: center; font-family: "Lao MN"; font-weight: 500; font-size: 3.3333cqw; line-height: 1.5; letter-spacing: -0.02em;
+      p { font-family: "Lao MN"; line-height: 1.5; }
+      .left { margin: 0; font-size: 3.3333cqw; font-family: "Lao MN"; }
+      .right { margin: 0; font-size: 3.3333cqw; font-family: "Lao MN"; display: flex; align-items: center; gap: 1.0256cqw; }
+      .right span { width: 0.2564cqw; height: 2.5641cqw; background: #444; }
+    }
+    .ep11_kv__title {
+      position: absolute; left: 5.128%; top: 12.727%; width: 89.744%; margin: 0;
+      img { display: block; width: 100%; height: auto; }
+    }
+    .ep11_kv__photo {
+      position: absolute; width: 43.846%; height: 26.515%;
+      img { display: block; width: 100%; height: auto; }
+      &--one { left: 5.128%; top: 33.939%; }
+      &--two { left: 5.128%; top: 61.667%; }
+      &--three { left: 51.026%; top: 45.758%; }
+      &--four { left: 51.026%; top: 73.485%; }
+    }
+    .ep11_kv__description { position: absolute; left: 5.128%; bottom: 3.03%; margin: 0; font-size: 3.0769cqw; font-weight: 600; line-height: 1.4; letter-spacing: -0.03em; }
+  }
+}
+
 // EP12 전용
 .opinion_column.ep12 {
 
@@ -651,60 +710,169 @@
   }  
 
 }
-// EP10 전용 (클래스명 ep9 유지, ep10로 구분)
-.opinion_column.ep9 {
-  #key_visual_ty_img.ep10_kv {
-    position: relative; width: 100%; container-type: inline-size; aspect-ratio: 390 / 660; overflow: hidden; background: #1d1519 url("../images/ep10/kv_bg.png") 54.6% 47.2% / 183.59% auto no-repeat; color: #d45648;
-    .ep10_kv__labels {
-      position: absolute; top: 3.03%; left: 5.128%; right: 5.128%; display: flex; justify-content: space-between; align-items: center; font-family: "Lao MN"; font-weight: 500; font-size: 3.3333cqw; line-height: 1.5; letter-spacing: -0.02em;
-      p { font-family: "Lao MN"; line-height: 1.5; }
-      .left { margin: 0; font-size: 3.3333cqw; font-family: "Lao MN"; }
-      .right { margin: 0; font-size: 3.3333cqw; font-family: "Lao MN"; display: flex; align-items: center; gap: 1.0256cqw; }
-      .right span { width: 0.2564cqw; height: 2.5641cqw; background: #444; }
-    }
-    .ep10_kv__title {
-      position: absolute; left: 5.128%; top: 12.727%; width: 89.744%; height: 16.061%; margin: 0;
-      img { display: block; width: 100%; height: auto; }
-    }
-    .ep10_kv__photo {
-      position: absolute; width: 43.846%; overflow: hidden;
-      img { position: absolute; max-width: none; height: auto; }
-      &--one { left: 5.128%; top: 33.939%; clip-path: polygon(0 0, 49.7% 0, 100% 18.76%, 100% 100%, 0 100%); height: 22.727%; }
-      &--one img { width: 149.708%; left: -16.959%; top: -29.333%; }
-      &--two { left: 5.128%; top: 57.879%; height: 30.303%; }
-      &--two img { width: 177.193%; left: -18.129%; top: -42.5%; }
-      &--three { left: 51.026%; top: 45.758%; clip-path: polygon(0 18.76%, 50% 0, 100% 18.76%, 100% 100%, 0 100%); height: 30.303%; }
-      &--three img { width: 100%; left: 0; top: -16%; }
-      &--four { left: 51.026%; top: 77.273%; height: 22.727%; }
-      &--four img { width: 140.936%; left: -9.942%; top: -7.333%; }
-    }
-    .ep10_kv__description { position: absolute; left: 5.128%; bottom: 3.03%; margin: 0; font-size: 3.0769cqw; font-weight: 600; line-height: 1.4; letter-spacing: -0.03em; }
-  }
-}
 
-// EP11 전용
-.opinion_column.ep11 {
-  #key_visual_ty_img.ep11_kv {
-    position: relative; width: 100%; container-type: inline-size; aspect-ratio: 390 / 660; overflow: hidden; background: #ececea; color: #1d314b;
-    .ep11_kv__labels {
-      position: absolute; top: 3.03%; left: 5.128%; right: 5.128%; display: flex; justify-content: space-between; align-items: center; font-family: "Lao MN"; font-weight: 500; font-size: 3.3333cqw; line-height: 1.5; letter-spacing: -0.02em;
-      p { font-family: "Lao MN"; line-height: 1.5; }
-      .left { margin: 0; font-size: 3.3333cqw; font-family: "Lao MN"; }
-      .right { margin: 0; font-size: 3.3333cqw; font-family: "Lao MN"; display: flex; align-items: center; gap: 1.0256cqw; }
-      .right span { width: 0.2564cqw; height: 2.5641cqw; background: #444; }
+// EP13 전용
+.opinion_column.ep13 {
+
+  .ep13_en { font-family: 'Poppins', 'Lao MN', 'Pretendard', sans-serif; font-weight: 400; }
+
+  #key_visual { background-color: #feeb8f; color: #111; padding: 20rem 0;
+
+    > .tit_box { border-top: 2px solid #111;
+
+      .ep_tag { margin-top: 8rem;
+        .ep13_kv_label { @include font-size(13rem); font-weight: 700; line-height: 20rem; }
+        .tit_box {
+          span { @include font-size(13rem); font-weight: 700; border-right: 1px solid rgba(17, 17, 17, .4); padding-right: 6rem; margin-right: 6rem; }
+          strong { @include font-size(12rem); font-weight: 600; }
+        }
+      }
+      h2 { @include font-size(28rem); line-height: 1.3; letter-spacing: -0.03em; margin: 50rem 0 67rem; }
     }
-    .ep11_kv__title {
-      position: absolute; left: 5.128%; top: 12.727%; width: 89.744%; margin: 0;
-      img { display: block; width: 100%; height: auto; }
-    }
-    .ep11_kv__photo {
-      position: absolute; width: 43.846%; height: 26.515%;
-      img { display: block; width: 100%; height: auto; }
-      &--one { left: 5.128%; top: 33.939%; }
-      &--two { left: 5.128%; top: 61.667%; }
-      &--three { left: 51.026%; top: 45.758%; }
-      &--four { left: 51.026%; top: 73.485%; }
-    }
-    .ep11_kv__description { position: absolute; left: 5.128%; bottom: 3.03%; margin: 0; font-size: 3.0769cqw; font-weight: 600; line-height: 1.4; letter-spacing: -0.03em; }
+    .img_box { margin-left: 0 !important; width: 100% !important; padding: 0; border-top: 2px solid #111; border-bottom: 2px solid #111; }
+    .address { margin-top: 12rem; }
   }
+
+  #curation { padding-top: 40rem; padding-bottom: 40rem; text-align: center;
+    .ep13_collab { display: flex; flex-direction: column; align-items: center; gap: 12rem; padding: 20rem 0;
+      .logo { width: 164rem; }
+      h2 { @include font-size(32rem); line-height: 1.2; letter-spacing: -0.03em; }
+    }
+    .introduce { margin-top: 10rem;
+      p { line-height: 1.6; }
+      .hashtag { max-width: 300rem; margin-top: 20rem; }
+    }
+  }
+
+  .ep13_house { overflow: visible;
+    &.edge_cont::before, .house_intro { background-color: #a2a4a9; }
+    &.ty_house02 {
+      &.edge_cont::before, .house_intro { background-color: #adc6eb; }
+      .house_label::after { left: 0; right: 0; }
+    }
+
+    .house_tit { padding: 40rem 0; text-align: center;
+      .house_label { display: inline-block; position: relative; height: 18rem; @include font-size(12rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; vertical-align: top;
+        &::after { content: ''; position: absolute; left: -5rem; right: -5rem; top: 15rem; height: 2px; background-color: #111; }
+      }
+      h2 { position: relative; height: 100rem; margin: 22rem 40rem 0; padding-top: 11rem; @include font-size(30rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em;
+        &::before, &::after { content: ''; position: absolute; top: 0; width: 20rem; height: 100rem; background: url(../images/ep13/title_bracket.svg) no-repeat center center / contain; }
+        &::before { left: 0; transform: scaleX(-1); }
+        &::after { right: 0; }
+      }
+    }
+    .house_visual { margin-bottom: 40rem; }
+    .house_txt { padding-bottom: 60rem;
+      &::before { content: ''; display: block; height: 2px; margin-bottom: 24rem; background-color: #111; }
+      p { line-height: 1.6;
+        + p { margin-top: 22rem; }
+      }
+      .hashtag { margin-top: 24rem;
+        li { color: #111; }
+      }
+    }
+  }
+
+  .ep13_space { position: relative; background-color: #fff;
+
+    .space_type_tit { position: sticky; left: 0; top: 43rem; z-index: 3; display: flex; align-items: center; height: 64rem; background-color: #fff; border-top: 2px solid #111; border-bottom: 2px solid #111;
+      @include screen("mo") { top: calc(43rem + 56px); }
+      h3 { @include font-size(20rem); font-weight: 500; line-height: 24rem; }
+    }
+    .ep13_slider { overflow: hidden;
+      .scr_bar { margin: 19rem auto 6rem; }
+    }
+    .space_txt { padding-top: 40rem;
+      h4 { @include font-size(30rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
+      p { margin-top: 24rem; color: #444; line-height: 1.6;
+        + p { margin-top: 22rem; }
+      }
+    }
+    .switch_img { margin-top: 60rem;
+      img { width: 100rem; margin-left: auto; }
+    }
+    .aiot_list { padding-top: 60rem; padding-bottom: 60rem; }
+    .switch_img + .aiot_list { padding-top: 40rem; }
+    .aiot_point { border-top: 1px solid #111;
+      + .aiot_point { margin-top: 60rem; }
+      .point_tit { display: flex; justify-content: space-between; gap: 12rem; padding-top: 12rem; font-weight: 700; line-height: 18rem; }
+      img { margin-top: 40rem; }
+      &.ty_gap32 img { margin-top: 32rem; }
+    }
+  }
+
+  .ep13_diagnosis { background-color: #feeb8f;
+    .diagnosis_box { padding-top: 60rem; padding-bottom: 60rem; }
+    .txt_box { padding-bottom: 40rem;
+      .dqm { width: 22rem; height: 19rem; }
+      h3 { margin-top: 32rem; @include font-size(30rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.03em; }
+      p { margin-top: 24rem; line-height: 1.6;
+        + p { margin-top: 22rem; }
+      }
+    }
+    .routine { border-top: 1px solid #111;
+      + .routine { margin-top: 40rem; }
+      h4 { padding-top: 12rem; font-weight: 700; line-height: 18rem; }
+    }
+    .routine_list { display: flex; justify-content: center; align-items: center; gap: 24rem; margin-top: 24rem; text-align: center;
+      &.ty_gap20 { gap: 20rem; }
+      li { flex-shrink: 0; }
+      .icon { width: 40rem; margin: 0 auto; }
+      p { margin-top: 4rem; @include font-size(12rem); font-weight: 600; line-height: 1.3; }
+      .routine_arrow img { width: 16rem; }
+      .routine_plus img { width: 16rem; }
+    }
+    .family { border-top: 2px solid #111;
+      h4 { padding-top: 14rem; font-weight: 700; line-height: 18rem; }
+    }
+    .family_list { display: flex; justify-content: center; gap: 24rem; margin-top: 40rem; text-align: center;
+      li { width: 100rem; }
+      .icon { width: 40rem; margin: 0 auto; }
+      strong { display: block; margin-top: 4rem; @include font-size(12rem); font-weight: 600; line-height: 16rem; }
+      p { margin-top: 4rem; @include font-size(12rem); line-height: 16rem; white-space: nowrap; }
+    }
+  }
+
+  .ep13_product { overflow: hidden; padding: 60rem 0; background-color: #fff;
+    .product_group + .product_group { margin-top: 60rem; }
+    h3 { padding: 0 $layout_pd; @include font-size(22rem); font-weight: 600; line-height: 30rem; }
+    .swiper { margin: 20rem $layout_pd 0;
+      .swiper-slide { width: 200rem; }
+      .scr_bar { margin: 19rem auto 6rem; }
+    }
+    .pd_txt { margin-top: 16rem; line-height: 1.5;
+      > span { @include font-size(12rem); color: #444; line-height: 1.5; }
+      strong { display: block; margin-top: 2rem; font-weight: 700; line-height: 1.5; }
+      p { margin-top: 2rem; @include font-size(12rem); color: #444; line-height: 1.5; }
+    }
+    .pd_link, .pd_link_list { margin-top: 8rem; @include font-size(12rem); font-weight: 700; color: #444; line-height: 18rem; }
+    .pd_link { display: inline-flex; align-items: center; gap: 2rem;
+      &::after { content: ''; width: 12rem; height: 12rem; background: url(../images/ep13/product_arrow.svg) no-repeat center center / contain; }
+    }
+    .pd_link_list { display: flex; align-items: center; gap: 6rem;
+      a { display: flex; align-items: center; gap: 6rem;
+        + a::before { content: ''; width: 1px; height: 10rem; background-color: #ddd; }
+      }
+    }
+  }
+
+  #expert_insight {
+    .lao_tit .tit { font-weight: 400; }
+    article {
+      + article { margin-top: 60rem; }
+      .txt_box {
+        h3 { margin-top: 0; }
+        p { line-height: 20rem; }
+      }
+      .scr_bar { margin: 19rem auto 6rem; }
+    }
+  }
+
+  #consultation { padding-bottom: 40rem; background-color: #eff0f4;
+    .txt_box { padding-left: 24rem !important; padding-right: 24rem !important; }
+    .btn_wrap { margin-top: 0;
+      a { @include font-size(15rem); font-weight: 600; line-height: 20rem; }
+    }
+  }
+
 }
