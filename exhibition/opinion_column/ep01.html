@@ -2085,6 +2085,33 @@
     }
   }
   
+
+#opinion-column-body .credit_list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px 0 0 0;
+  color: #666666 !important;
+  font-size: 13px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+#opinion-column-body .credit_list > li {
+  display: inline;
+  color: #666666 !important;  
+  font-size: 13px;  
+}
+
+#opinion-column-body .credit_list > li + li::before {
+  content: "·";
+  margin: 0 8px;
+}
+
+#opinion-column-body time {
+  color: #666666 !important;
+  font-size: 13px;  
+}   
   
 </style>
 
@@ -2142,6 +2169,11 @@
                     </div>
                 </div>
             </div>
+            <ul class="credit_list">
+                <li>발행일 <time datetime="2025-11-13">2025.11.13</time></li>
+                <li>글 LG전자 홈스타일</li>
+                <li>시공 MMK</li>
+            </ul>              
         </div>
         </section>
 
