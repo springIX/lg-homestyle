@@ -3758,6 +3758,33 @@
       }
     }
     
+#opinion-column-body .credit_list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px 0 0 0;
+  color: #666666 !important;
+  font-size: 13px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+#opinion-column-body .credit_list > li {
+  display: inline;
+  color: #666666 !important;  
+  font-size: 13px;  
+}
+
+#opinion-column-body .credit_list > li + li::before {
+  content: "·";
+  margin: 0 8px;
+}
+
+#opinion-column-body time {
+  color: #666666 !important;
+  font-size: 13px;  
+} 
+
 </style>
     
 <div id="opinion-column-body">
@@ -3817,9 +3844,9 @@
                     </div>
                 </div>
                 <ul class="credit_list">
-                    <li>발행일 <time datetime="2026-07-09">2026.07.09</time></li>
+                    <li>발행일 <time datetime="2026-02-12">2026.02.12</time></li>
                     <li>글 LG전자 홈스타일</li>
-                    <li>시공 릴스퀘어</li>
+                    <li>공간 설계 조희선</li>
                 </ul>                  
             </div>
         </section>
