@@ -598,6 +598,44 @@ main {
   color: #444;
   word-break: keep-all;
 }
+.brandstory_container section {
+  /* SPECIAL INTERVIEW */
+}
+.brandstory_container section .special_interview {
+  position: relative;
+  background-color: #F1F3F2;
+  padding: 40px 20px;
+  border-top: none !important;
+  text-align: center;
+  margin-top: 40px;
+}
+.brandstory_container section .special_interview::before {
+  content: "";
+  width: 22px;
+  height: 18px;
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  background: url(../images/dqm.png) no-repeat center center/contain;
+}
+.brandstory_container section .special_interview img {
+  width: 160px;
+  margin: 0 auto 13px;
+}
+.brandstory_container section .special_interview .txt_box strong {
+  font-size: 13px;
+  color: #999;
+  font-weight: 600;
+}
+.brandstory_container section .special_interview .txt_box h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 2px 0 14px;
+}
+.brandstory_container section .special_interview .txt_box p {
+  font-size: 14px;
+  color: #444;
+}
 .brandstory_container {
   /* //CONTENTS */
   /* 브랜드 별 스타일링 */
