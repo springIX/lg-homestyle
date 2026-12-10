@@ -53,8 +53,7 @@
   top: 0;
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .monthly_home_set .flex {
   display: flex;
@@ -609,8 +608,7 @@
 .monthly_home_set .img_tab button .img_box img {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .monthly_home_set .img_tab button span {
   display: block;
@@ -832,8 +830,7 @@
 .monthly_home_set .c-product__list.ty_row .c-product__item > span > a * {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .monthly_home_set .c-product__list.ty_row .c-product__item .c-product__info-container {
   padding: 0 0 0 8rem;
@@ -1855,11 +1852,11 @@
     display: block;
   }
 }
-.monthly_home_set section#special_brand .special_brand_list > li + li {
+.monthly_home_set section#special_brand .special_brand_list > li + li:not[data-tab-cont] {
   margin-top: 24rem;
 }
 @media (min-width: 0px) {
-  .monthly_home_set section#special_brand .special_brand_list > li + li {
+  .monthly_home_set section#special_brand .special_brand_list > li + li:not[data-tab-cont] {
     margin-top: 20rem;
   }
 }
@@ -1926,7 +1923,6 @@
   padding: 8rem 20rem;
   border: 1px solid #000;
   border-radius: 999rem;
-  width: -moz-max-content;
   width: max-content;
   margin-top: 20rem;
   transition: 0.3s ease;
@@ -2085,27 +2081,87 @@
   display: none;
 }
 .monthly_home_set section#special_brand .tab_wrap {
-  position: absolute;
-  left: 0;
-  height: 0;
-  width: 100%;
-  z-index: 2;
+  position: relative;
+  margin-bottom: 20rem;
 }
 .monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] {
+  position: absolute;
+  left: 0;
+  top: 0;
   width: 100%;
-  aspect-ratio: 1/0.526;
-  position: relative;
-  display: flex;
+  z-index: 2;
+  height: 100%;
 }
 .monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button {
-  width: 100%;
-  height: 100%;
-  font-size: 0;
-  color: transparent;
+  position: absolute;
 }
-.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button + button {
-  width: 39.5%;
-  flex-shrink: 0;
+.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button span {
+  font-size: 10rem;
+  font-weight: 500;
+  background-color: #f6f6f6;
+  border-radius: 2rem;
+  padding: 3rem 5rem;
+  position: absolute;
+  left: 16rem;
+  top: 16rem;
+  transition: 0.5s ease;
+}
+.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button.on span {
+  background-color: #111;
+  color: #fff;
+}
+.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button:nth-child(1) {
+  left: 0;
+  top: 0;
+  width: 61.3%;
+  height: 59.8%;
+}
+.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button:nth-child(2) {
+  right: 0;
+  top: 0;
+  width: 40.2%;
+  height: 56.7%;
+}
+.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button:nth-child(3) {
+  left: 0;
+  bottom: 0;
+  width: 61.5%;
+  height: 42.1%;
+}
+.monthly_home_set section#special_brand .tab_wrap [data-tab-btn=holiday_mood] button:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  width: 40.2%;
+  height: 45.3%;
+}
+.monthly_home_set section#special_brand .tab_wrap i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 3rem solid #111;
+  width: 61.3%;
+  height: 59.8%;
+  pointer-events: none;
+  touch-action: none;
+  transition: 0.5s cubic-bezier(0.87, 0, 0.13, 1);
+}
+.monthly_home_set section#special_brand .tab_wrap .on + * + * + i {
+  left: 59.6%;
+  width: 40.4%;
+  top: 0;
+  height: 56.7%;
+}
+.monthly_home_set section#special_brand .tab_wrap .on + * + i {
+  left: 0;
+  width: 61.5%;
+  top: 57.9%;
+  height: 42.1%;
+}
+.monthly_home_set section#special_brand .tab_wrap .on + i {
+  left: 59.8%;
+  width: 40.2%;
+  top: 54.7%;
+  height: 45.3%;
 }
 .monthly_home_set {
   /* COMBINED DISCOUNT */
