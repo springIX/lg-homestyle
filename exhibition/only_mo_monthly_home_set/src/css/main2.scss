@@ -719,7 +719,7 @@
       .special_brand_list{
         > li{ border-radius: 16rem; overflow: hidden; display: flex;
           @include screen("mo") { display: block;}
-          + li{ margin-top: 24rem;
+          + li:not[data-tab-cont]{ margin-top: 24rem;
             @include screen("mo") { margin-top: 20rem;}
           }
           &:nth-child(even){ flex-direction: row-reverse;}
@@ -795,12 +795,21 @@
         &[data-tab-cont] > li:not(.on){ display: none;}
       }
       [data-tab-cont] > article:not(.on){ display: none;}
-      .tab_wrap{ position: absolute; left: 0; height: 0; width: 100%; z-index: 2;
-        [data-tab-btn=holiday_mood]{width: 100%; aspect-ratio:1/0.526; position: relative; display: flex;
-          button{ width: 100%; height: 100%; font-size: 0; color: transparent;
-            + button{ width: 39.5%; flex-shrink: 0;}
+      .tab_wrap{ position: relative; margin-bottom: 20rem;
+        [data-tab-btn=holiday_mood]{position: absolute; left: 0; top: 0; width: 100%; z-index: 2; height: 100%;
+          button{ position: absolute; 
+            span{ font-size: 10rem; font-weight: 500; background-color: #f6f6f6; border-radius: 2rem; padding: 3rem 5rem; position: absolute; left: 16rem; top: 16rem; transition: .5s ease;}
+            &.on span{ background-color: #111; color: #fff;}
+            &:nth-child(1){ left: 0; top: 0; width: 61.3%; height: 59.8%;}
+            &:nth-child(2){ right: 0; top: 0; width: 40.2%; height: 56.7%;}
+            &:nth-child(3){ left: 0; bottom: 0; width: 61.5%; height: 42.1%;}
+            &:nth-child(4){ right: 0;  bottom: 0; width: 40.2%; height: 45.3%;}
           }
         }
+        i{ position: absolute; left: 0; top: 0; border: 3rem solid #111; width: 61.3%; height: 59.8%; pointer-events: none; touch-action: none; transition: .5s $inout;}
+        .on + * + * + i{left: 59.6%; width: 40.4%; top: 0; height: 56.7%;}
+        .on + * + i{left: 0; width: 61.5%; top: 57.9%; height: 42.1%;}
+        .on + i{left: 59.8%; width: 40.2%; top: 54.7%; height: 45.3%;}
       }
     }
   }
