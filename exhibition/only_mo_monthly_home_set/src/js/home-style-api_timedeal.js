@@ -1335,6 +1335,175 @@
     //   });
     // })();
 
+
+
+
+    // function initScrollNavTab() {
+    //   const $navWrap = $('.navigation_tab');
+    //   if (!$navWrap.length) return;
+
+    //   const $nav = $navWrap.find('nav');
+    //   const $ul = $navWrap.find('ul');
+    //   const $links = $navWrap.find('a');
+    //   const $items = $navWrap.find('li');
+
+    //   if (!$links.length) return;
+
+    //   let currentId = '';
+    //   let isClickScrolling = false;
+    //   let scrollEndTimer = null;
+    //   let ticking = false;
+
+    //   // 중복 바인딩 방지
+    //   $(window).off('scroll.scrollNavTab');
+    //   $navWrap.off('click.scrollNavTab');
+
+    //   function getScrollContainer() {
+    //     // 실제 x 스크롤이 걸린 요소를 우선 탐색
+    //     const candidates = [
+    //       $navWrap.get(0),
+    //       $nav.get(0),
+    //       $ul.get(0)
+    //     ].filter(Boolean);
+
+    //     for (let i = 0; i < candidates.length; i++) {
+    //       const el = candidates[i];
+    //       if (el.scrollWidth > el.clientWidth) return el;
+    //     }
+
+    //     // 못 찾으면 section 자체를 기본값으로
+    //     return $navWrap.get(0);
+    //   }
+
+    //   function getMoveLeft($li) {
+    //     const container = getScrollContainer();
+    //     const li = $li.get(0);
+
+    //     if (!container || !li) return 0;
+
+    //     const containerRect = container.getBoundingClientRect();
+    //     const liRect = li.getBoundingClientRect();
+
+    //     const currentScrollLeft = container.scrollLeft;
+    //     const liCenter = (liRect.left - containerRect.left) + currentScrollLeft + (liRect.width / 2);
+    //     const targetLeft = liCenter - (container.clientWidth / 2);
+
+    //     const maxScroll = container.scrollWidth - container.clientWidth;
+
+    //     return Math.max(0, Math.min(targetLeft, maxScroll));
+    //   }
+
+    //   function centerTab($li) {
+    //     if (!$li.length) return;
+    //     const container = getScrollContainer();
+    //     container.scrollLeft = getMoveLeft($li); // 즉시 이동
+    //   }
+
+    //   function clearActive() {
+    //     currentId = '';
+    //     $items.removeClass('on');
+    //   }
+
+    //   function setActive(id) {
+    //     if (!id) {
+    //       clearActive();
+    //       return;
+    //     }
+
+    //     const $targetLi = $links.filter('[href="#' + id + '"]').closest('li');
+
+    //     if (!$targetLi.length) {
+    //       clearActive();
+    //       return;
+    //     }
+
+    //     // 같은 탭이면 클래스 재처리는 생략, 가운데 정렬만 보정
+    //     if (currentId === id && $targetLi.hasClass('on')) {
+    //       centerTab($targetLi);
+    //       return;
+    //     }
+
+    //     currentId = id;
+    //     $items.removeClass('on');
+    //     $targetLi.addClass('on');
+    //     centerTab($targetLi);
+    //   }
+
+    //   function getCurrentSectionId() {
+    //     const scrollTop = $(window).scrollTop();
+    //     const offset = 100; // 상단 고정영역 높이에 맞게 조정 가능
+    //     let foundId = '';
+
+    //     $links.each(function () {
+    //       const href = $(this).attr('href');
+    //       const $section = $(href);
+
+    //       if (!$section.length) return;
+
+    //       const top = $section.offset().top - offset;
+    //       const bottom = top + $section.outerHeight();
+
+    //       if (scrollTop >= top && scrollTop < bottom) {
+    //         foundId = $section.attr('id');
+    //       }
+    //     });
+
+    //     return foundId;
+    //   }
+
+    //   function syncActiveByScroll() {
+    //     if (isClickScrolling) return;
+
+    //     const id = getCurrentSectionId();
+
+    //     if (!id) {
+    //       clearActive();
+    //       return;
+    //     }
+
+    //     setActive(id);
+    //   }
+
+    //   // 클릭: 탭 on + x축 가운데 + 해당 섹션으로 즉시 이동
+    //   $navWrap.on('click.scrollNavTab', 'a', function (e) {
+    //     e.preventDefault();
+
+    //     const href = $(this).attr('href');
+    //     const $target = $(href);
+    //     if (!$target.length) return;
+
+    //     const id = $target.attr('id');
+
+    //     isClickScrolling = true;
+    //     clearTimeout(scrollEndTimer);
+
+    //     setActive(id);
+
+    //     $('html, body').stop(true, true).scrollTop($target.offset().top - 80);
+
+    //     scrollEndTimer = setTimeout(function () {
+    //       isClickScrolling = false;
+    //       syncActiveByScroll();
+    //     }, 50);
+    //   });
+
+    //   // 스크롤: 현재 섹션 기준으로 탭 on + x축 가운데
+    //   $(window).on('scroll.scrollNavTab', function () {
+    //     if (ticking) return;
+
+    //     ticking = true;
+    //     requestAnimationFrame(function () {
+    //       syncActiveByScroll();
+    //       ticking = false;
+    //     });
+    //   });
+
+    //   // 최초 1회
+    //   syncActiveByScroll();
+    // }
+
+
+    //261214 네비게이션 탭 수정 (12월 연말결산, 결합할인, 홀리데이 셀렉트)
     function initScrollNavTab() {
       const $navWrap = $('.navigation_tab');
       if (!$navWrap.length) return;
@@ -1348,6 +1517,7 @@
 
       let currentId = '';
       let isClickScrolling = false;
+      let isBrowsingTabs = false;
       let scrollEndTimer = null;
       let ticking = false;
 
@@ -1358,18 +1528,18 @@
       function getScrollContainer() {
         // 실제 x 스크롤이 걸린 요소를 우선 탐색
         const candidates = [
-          $navWrap.get(0),
+          $ul.get(0),
           $nav.get(0),
-          $ul.get(0)
+          $navWrap.get(0)
         ].filter(Boolean);
 
         for (let i = 0; i < candidates.length; i++) {
           const el = candidates[i];
-          if (el.scrollWidth > el.clientWidth) return el;
+          if (el.scrollWidth > el.clientWidth && /^(auto|scroll)$/.test(getComputedStyle(el).overflowX)) return el;
         }
 
         // 못 찾으면 section 자체를 기본값으로
-        return $navWrap.get(0);
+        return $ul.get(0) || $navWrap.get(0);
       }
 
       function getMoveLeft($li) {
@@ -1393,7 +1563,7 @@
       function centerTab($li) {
         if (!$li.length) return;
         const container = getScrollContainer();
-        container.scrollLeft = getMoveLeft($li); // 즉시 이동
+        container.scrollTo({ left: getMoveLeft($li), behavior: 'instant' });
       }
 
       function clearActive() {
@@ -1401,7 +1571,7 @@
         $items.removeClass('on');
       }
 
-      function setActive(id) {
+      function setActive(id, fromClick = false) {
         if (!id) {
           clearActive();
           return;
@@ -1414,16 +1584,16 @@
           return;
         }
 
-        // 같은 탭이면 클래스 재처리는 생략, 가운데 정렬만 보정
+        // 가로로 탐색 중인 위치를 세로 스크롤이 되돌리지 않도록 유지
         if (currentId === id && $targetLi.hasClass('on')) {
-          centerTab($targetLi);
+          if (fromClick) centerTab($targetLi);
           return;
         }
 
         currentId = id;
         $items.removeClass('on');
         $targetLi.addClass('on');
-        centerTab($targetLi);
+        if (fromClick || !isBrowsingTabs) centerTab($targetLi);
       }
 
       function getCurrentSectionId() {
@@ -1461,6 +1631,103 @@
         setActive(id);
       }
 
+      // 마우스 드래그와 휠로 탭을 가로 이동
+      const tabBar = $navWrap.get(0);
+      if (tabBar) {
+        if (tabBar._scrollNavTabCleanup) tabBar._scrollNavTabCleanup();
+
+        let dragArea = null;
+        let dragStartX = 0;
+        let dragStartScroll = 0;
+        let suppressClick = false;
+
+        function onMouseDown(e) {
+          if (e.button !== 0) return;
+          suppressClick = false;
+          const area = getScrollContainer();
+          if (area.scrollWidth <= area.clientWidth) return;
+          dragArea = area;
+          dragStartX = e.clientX;
+          dragStartScroll = area.scrollLeft;
+        }
+
+        function onMouseMove(e) {
+          if (!dragArea) return;
+          if (!(e.buttons & 1)) {
+            onMouseUp();
+            return;
+          }
+          const distance = e.clientX - dragStartX;
+          if (!suppressClick && Math.abs(distance) <= 4) return;
+          suppressClick = true;
+          isBrowsingTabs = true;
+          e.preventDefault();
+          dragArea.scrollTo({ left: dragStartScroll - distance, behavior: 'instant' });
+        }
+
+        function onMouseUp() {
+          dragArea = null;
+          if (!tabBar.matches(':hover')) isBrowsingTabs = false;
+        }
+
+        function onDragStart(e) {
+          if (dragArea) e.preventDefault();
+        }
+
+        function onMouseLeave() {
+          if (!dragArea) isBrowsingTabs = false;
+        }
+
+        function onClickCapture(e) {
+          if (!suppressClick || e.detail === 0) return;
+          suppressClick = false;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+
+        function onWheel(e) {
+          if (e.ctrlKey || e.shiftKey || e.defaultPrevented || !e.cancelable) return;
+          const mode = e.deltaMode;
+          if (!e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+          const area = getScrollContainer();
+          const maxScroll = area.scrollWidth - area.clientWidth;
+          if (maxScroll <= 0) return;
+
+          isBrowsingTabs = true;
+          const left = area.scrollLeft;
+          if ((e.deltaY < 0 && left <= 0) || (e.deltaY > 0 && left >= maxScroll - 0.5)) return;
+
+          const lineHeight = parseFloat(getComputedStyle(area).lineHeight) || 16;
+          const delta = e.deltaY * (mode === 1 ? lineHeight : mode === 2 ? window.innerHeight : 1);
+          const nextLeft = Math.max(0, Math.min(left + delta, maxScroll));
+          e.preventDefault();
+          area.scrollTo({ left: nextLeft, behavior: 'instant' });
+
+          // 끝에 닿은 휠 입력의 남은 이동량은 페이지에 전달
+          const remaining = delta - (nextLeft - left);
+          if (Math.abs(remaining) >= 1) window.scrollBy({ top: remaining, behavior: 'instant' });
+        }
+
+        tabBar.addEventListener('mousedown', onMouseDown);
+        tabBar.addEventListener('dragstart', onDragStart);
+        tabBar.addEventListener('mouseleave', onMouseLeave);
+        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mouseup', onMouseUp);
+        window.addEventListener('blur', onMouseUp);
+        tabBar.addEventListener('click', onClickCapture, true);
+        tabBar.addEventListener('wheel', onWheel, { passive: false });
+        tabBar._scrollNavTabCleanup = function () {
+          tabBar.removeEventListener('mousedown', onMouseDown);
+          tabBar.removeEventListener('dragstart', onDragStart);
+          tabBar.removeEventListener('mouseleave', onMouseLeave);
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', onMouseUp);
+          window.removeEventListener('blur', onMouseUp);
+          tabBar.removeEventListener('click', onClickCapture, true);
+          tabBar.removeEventListener('wheel', onWheel);
+        };
+      }
+
       // 클릭: 탭 on + x축 가운데 + 해당 섹션으로 즉시 이동
       $navWrap.on('click.scrollNavTab', 'a', function (e) {
         e.preventDefault();
@@ -1472,9 +1739,10 @@
         const id = $target.attr('id');
 
         isClickScrolling = true;
+        isBrowsingTabs = false;
         clearTimeout(scrollEndTimer);
 
-        setActive(id);
+        setActive(id, true);
 
         $('html, body').stop(true, true).scrollTop($target.offset().top - 80);
 
@@ -1498,8 +1766,9 @@
       // 최초 1회
       syncActiveByScroll();
     }
+    //261214 네비게이션 탭 수정 끝
 
-
+    
     function initHomeStyle() {
       if (initialized) return;
 
@@ -1521,9 +1790,7 @@
       initSwipersOnce();
       initScrollNavTab(); // 추가
 
-      // ✅ badge-container 위치 분기 이동 (생성 X, 이동만)
-      // - .c-product__item.lge__item      => .c-product__price-item--final  (마지막 자식)
-      // - .c-product__item.homestyle_item => .c-product__price-item--member (마지막 자식)
+
       (() => {
         const ITEM_SEL = '.c-product__list.ty_row .c-product__item';
         const BADGE_SEL = '.c-product__badge-container';

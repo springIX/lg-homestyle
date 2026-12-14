@@ -449,7 +449,7 @@
     );
   }
 
-  // EP12 페이드인
+  /* EP12 페이드인 */
   document.querySelectorAll('.opinion_column.ep12 .const_details_img').forEach(function (box) {
     var photo = box.querySelector('.ep12_const_photo');
     if (!photo) return;
@@ -475,4 +475,27 @@
   });
 
 
+})();
+
+
+/* EP13 평면도 마커 탭 */
+(function () {
+  document.querySelectorAll('.opinion_column.ep13 .house_plan').forEach(function (plan) {
+    var buttons = plan.querySelectorAll('.plan_tab button');
+    var groups = plan.querySelectorAll('.pin_group');
+
+    function setActive(index) {
+      buttons.forEach(function (button, i) {
+        button.classList.toggle('on', i === index);
+        button.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+      groups.forEach(function (group, i) {
+        group.classList.toggle('on', i === index);
+      });
+    }
+
+    buttons.forEach(function (button, i) {
+      button.addEventListener('click', function () { setActive(i); });
+    });
+  });
 })();

@@ -8,10 +8,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <title>오피니언 칼럼 Ep.13</title>
     <link rel="preload" href="https://www.lge.co.kr/home_style_pages/opinion_column/src/css/common.css" as="style">
-    <!-- <link rel="stylesheet" href="https://www.lge.co.kr/home_style_pages/opinion_column/src/css/common.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap"> -->
-    <link rel="preload" href="src/css/common.css" as="style">
-    <link rel="stylesheet" href="src/css/common.css">
+    <link rel="stylesheet" href="https://www.lge.co.kr/home_style_pages/opinion_column/src/css/common.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap">
+    <!-- <link rel="preload" href="src/css/common.css" as="style">
+    <link rel="stylesheet" href="src/css/common.css"> -->
     <style>
       .opinion_column.ep13 { opacity: 0; visibility: hidden; }
     </style>
@@ -33,7 +33,10 @@
           달라진 일상
         </h2>
       </div>
-      <div class="img_box"><img src="src/images/ep13/kv.jpg" alt="블랙 가죽 소파와 원형 테이블을 둔 화이트 톤 거실"></div>
+      <div class="img_box">
+        <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/kv01.jpg" alt="블랙 가죽 소파와 원형 테이블을 둔 화이트 톤 거실">
+        <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/kv02.jpg" alt="우드 수납장과 아일랜드 조리대를 갖춘 주방">
+      </div>
       <p class="address">취향을 담은 공간에 기술을 더한 두 집</p>
     </section>
 
@@ -58,7 +61,7 @@
 
     <section id="curation" class="layout_inner">
       <div class="ep13_collab">
-        <img src="src/images/ep13/logo_collab.png" alt="LG전자 × 아파트멘터리" class="logo">
+        <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/logo_collab.png" alt="LG전자 × 아파트멘터리" class="logo">
         <h2 class="ep13_en">LIFE LAYER<br>SPECIAL</h2>
       </div>
       <div class="introduce">
@@ -80,8 +83,53 @@
           <span class="house_label">1. 강변건영 33평</span>
           <h2>살아가며 더해가는<br>부부만의 AI홈</h2>
         </div>
-        <div class="house_visual"><img src="src/images/ep13/house01_visual.jpg" alt="블랙 가죽 소파와 원형 테이블, 다이닝 공간이 이어지는 강변건영 33평 거실"></div>
-        <div class="house_plan"><img src="src/images/ep13/house01_plan.jpg" alt="벽면 스위치 위치를 표시한 강변건영 33평 평면도"></div>
+        <div class="house_visual"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_visual.jpg" alt="블랙 가죽 소파와 원형 테이블, 다이닝 공간이 이어지는 강변건영 33평 거실"></div>
+        <div class="house_plan">
+          <div class="plan_tab" role="tablist" aria-label="강변건영 33평 AI홈 기기 위치">
+            <button type="button" role="tab" class="ty_switch on" aria-selected="true" aria-controls="house01_plan_map">벽면<br>스위치</button>
+            <button type="button" role="tab" class="ty_plug" aria-selected="false" aria-controls="house01_plan_map">스마트<br>플러그</button>
+            <button type="button" role="tab" class="ty_button" aria-selected="false" aria-controls="house01_plan_map">스마트<br>버튼</button>
+            <button type="button" role="tab" class="ty_heyhome" aria-selected="false" aria-controls="house01_plan_map">헤이홈<br>도어락/허브</button>
+          </div>
+          <div class="plan_map" id="house01_plan_map" role="tabpanel">
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_plan.jpg" alt="강변건영 33평 평면도">
+            <div class="pin_group ty_switch on">
+              <p class="blind">벽면 스위치 위치 13곳</p>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <div class="pin_group ty_plug">
+              <p class="blind">스마트 플러그 위치 3곳</p>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <div class="pin_group ty_button">
+              <p class="blind">스마트 버튼 위치 5곳</p>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <div class="pin_group ty_heyhome">
+              <p class="blind">헤이홈 도어락과 허브 위치 2곳</p>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
         <div class="house_txt layout_inner">
           <p>평소 전자제품에 관심이 많았던 남편은 리모델링을 계획하면서 AI홈 구축을 함께 요청했습니다. 기기 선택부터 설치, 연동까지 인테리어 공사와 함께 진행해 입주 직후부터 AI홈을 사용할 수 있기를 원했습니다.</p>
           <p>밝고 간결한 인테리어를 바탕으로 부부의 개별 서재를 마련하고, 생활 동선에 따라 조명과 스위치의 위치를 계획했습니다.</p>
@@ -102,8 +150,9 @@
         <div class="ep13_slider">
           <div class="swiper common_swiper" data-swiper-view="1.1819" data-swiper-space-between="0">
             <ul class="swiper-wrapper">
-              <li class="swiper-slide"><img src="src/images/ep13/house01_living01.jpg" alt="창가의 원형 다이닝 테이블과 펜던트 조명, 블랙 가죽 소파가 놓인 거실"></li>
-              <li class="swiper-slide"><img src="src/images/ep13/house01_living02.jpg" alt="천장 간접조명과 벽걸이 TV가 있는 화이트 톤 거실 벽면"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_living01.jpg" alt="창가의 원형 다이닝 테이블과 펜던트 조명, 블랙 가죽 소파가 놓인 거실"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_living02.jpg" alt="천장 간접조명과 벽걸이 TV가 있는 화이트 톤 거실 벽면"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_living03.jpg" alt="천장 조명과 화이트 톤 거실 벽면에 있는 유리 선반"></li>              
             </ul>
             <div class="scr_bar"></div>
           </div>
@@ -113,15 +162,15 @@
           <p>화이트로 마감한 거실에 블랙 가죽 소파와 우드 가구를 배치해 색상과 소재의 대비를 살렸습니다. 채광이 좋은 창가에는 다이닝 테이블을 두어 거실을 휴식과 식사를 함께 즐기는 공간으로 활용합니다.</p>
           <p>식탁 펜던트와 벽등, 에어컨 주변 간접조명은 각각 제어할 수 있도록 회로를 분리했습니다. 부부는 평소 밝은 천장 조명 대신 선호하는 조명만 켜고 생활하며, 샤워 전에는 욕실 앞 스위치로 거실의 전동 커튼을 닫습니다.</p>
         </div>
-        <div class="switch_img layout_inner"><img src="src/images/ep13/house01_switch01.png" alt="거실 벽면에 설치한 LG 스마트 조명 스위치"></div>
+        <div class="switch_img layout_inner"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_switch01.png" alt="거실 벽면에 설치한 LG 스마트 조명 스위치"></div>
         <div class="aiot_list layout_inner">
           <div class="aiot_point">
             <p class="point_tit"><strong>AIoT Point 1.</strong><span>원하는 조명만 선택해 점등</span></p>
-            <img src="src/images/ep13/house01_aiot01.png" alt="LG ThinQ 앱 위젯 또는 스마트 벽면 스위치로 간접조명, 벽등, 식탁 펜던트를 각각 점등하는 구성도">
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_aiot01.png" alt="LG ThinQ 앱 위젯 또는 스마트 벽면 스위치로 간접조명, 벽등, 식탁 펜던트를 각각 점등하는 구성도">
           </div>
           <div class="aiot_point">
             <p class="point_tit"><strong>AIoT Point 2.</strong><span>욕실 앞에서 거실 커튼 제어</span></p>
-            <img src="src/images/ep13/house01_aiot02.png" alt="욕실 앞 스마트 벽면 스위치로 거실 전동 커튼을 열고 닫는 구성도">
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_aiot02.png" alt="욕실 앞 스마트 벽면 스위치로 거실 전동 커튼을 열고 닫는 구성도">
           </div>
         </div>
       </article>
@@ -130,17 +179,17 @@
         <div class="space_type_tit layout_inner">
           <h3 class="ep13_en">Study</h3>
         </div>
-        <div class="space_img"><img src="src/images/ep13/house01_study.jpg" alt="책상과 스탠드 조명을 둔 서재"></div>
+        <div class="space_img"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_study.jpg" alt="책상과 스탠드 조명을 둔 서재"></div>
         <div class="space_txt layout_inner">
           <h4>조명이 늘어나도<br>하나의 스위치로</h4>
           <p>부부가 각자의 시간을 보낼 수 있도록 서재를 따로 마련했습니다. 남편은 입주 후 서재에 스탠드 조명을 들이면서 스마트 플러그를 직접 연결했습니다.</p>
           <p>기존 벽면 스위치의 세 번째 버튼에 루틴을 설정해 방 조명과 스탠드 조명을 함께 켜고 끕니다. 이후에도 새로운 조명을 들일 때마다 여분의 스마트 플러그를 활용하고 있습니다.</p>
         </div>
-        <div class="switch_img layout_inner"><img src="src/images/ep13/house01_switch02.png" alt="서재 벽면에 설치한 LG 스마트 조명 스위치"></div>
+        <div class="switch_img ty_small layout_inner"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_switch02.png" alt="서재 벽면에 설치한 LG 스마트 조명 스위치"></div>
         <div class="aiot_list layout_inner">
           <div class="aiot_point">
             <p class="point_tit"><strong>AIoT Point 3.</strong><span>방 조명과 스탠드를 한 번에</span></p>
-            <img src="src/images/ep13/house01_aiot03.png" alt="벽면 스위치 세 번째 버튼 루틴으로 방 조명과 스마트 플러그에 연결한 스탠드 조명을 함께 제어하는 구성도">
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_aiot03.png" alt="벽면 스위치 세 번째 버튼 루틴으로 방 조명과 스마트 플러그에 연결한 스탠드 조명을 함께 제어하는 구성도">
           </div>
         </div>
       </article>
@@ -152,8 +201,9 @@
         <div class="ep13_slider">
           <div class="swiper common_swiper" data-swiper-view="1.1819" data-swiper-space-between="0">
             <ul class="swiper-wrapper">
-              <li class="swiper-slide"><img src="src/images/ep13/house01_bedroom01.jpg" alt="맞춤 헤드보드와 독서등을 설치한 침실"></li>
-              <li class="swiper-slide"><img src="src/images/ep13/house01_bedroom02.jpg" alt="벽면과 색상을 통일한 침실 붙박이장"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_bedroom01.jpg" alt="맞춤 헤드보드와 독서등을 설치한 침실"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_bedroom02.jpg" alt="벽면과 색상을 통일한 침실 붙박이장"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_bedroom03.jpg" alt=""></li>              
             </ul>
             <div class="scr_bar"></div>
           </div>
@@ -166,20 +216,20 @@
         <div class="aiot_list layout_inner">
           <div class="aiot_point">
             <p class="point_tit"><strong>AIoT Point 4.</strong><span>침대에서 조명 제어</span></p>
-            <img src="src/images/ep13/house01_aiot04.png" alt="침대에서 LG ThinQ 앱이나 스마트 버튼으로 방 조명을 끄는 구성도">
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_aiot04.png" alt="침대에서 LG ThinQ 앱이나 스마트 버튼으로 방 조명을 끄는 구성도">
           </div>
           <div class="aiot_point">
             <p class="point_tit"><strong>AIoT Point 5.</strong><span>여름밤 냉방 루틴</span></p>
-            <img src="src/images/ep13/house01_aiot05.png" alt="취침 후 에어컨이 자동으로 꺼졌다가 새벽에 다시 켜지는 냉방 루틴 구성도">
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_aiot05.png" alt="취침 후 에어컨이 자동으로 꺼졌다가 새벽에 다시 켜지는 냉방 루틴 구성도">
           </div>
         </div>
       </article>
 
       <article class="ep13_diagnosis">
-        <div class="space_img"><img src="src/images/ep13/house01_entrance.jpg" alt="거울 스폿 조명과 벽등이 켜진 현관"></div>
+        <div class="space_img"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_entrance.jpg" alt="거울 스폿 조명과 벽등이 켜진 현관"></div>
         <div class="diagnosis_box layout_inner">
           <div class="txt_box">
-            <i class="dqm"></i>
+            <i class="dqm_black"></i>
             <h3>좋아하는 조명이<br>반겨주는 집</h3>
             <p>부부가 가장 자주 사용하는 기능은 현관 버튼 하나로 집 안의 모든 조명을 끄는 것입니다. 혹시 불을 켜두고 나왔더라도 외부에서 앱으로 끌 수 있어 한결 마음이 놓인다고 합니다.</p>
             <p>입주 후 남편은 잠깐씩 집을 비우는 경우를 고려해 귀가 조명의 작동 조건을 직접 설정했습니다. 저녁 6시 이후 현관문을 열면 부부가 좋아하는 거울 스폿 조명과 벽등이 자동으로 켜집니다. 이처럼 살아가면서 발견한 필요에 따라 새로운 기능을 하나씩 더해가고 있습니다.</p>
@@ -188,12 +238,12 @@
             <h4>집을 나설 때</h4>
             <ol class="routine_list">
               <li>
-                <img src="src/images/ep13/icon_smart_button.png" alt="" class="icon">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_smart_button.png" alt="" class="icon">
                 <p>현관 스마트 버튼<br>누르기</p>
               </li>
-              <li class="routine_arrow" aria-hidden="true"><img src="src/images/ep13/icon_arrow.svg" alt=""></li>
+              <li class="routine_arrow" aria-hidden="true"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_arrow.svg" alt=""></li>
               <li>
-                <img src="src/images/ep13/icon_light_off.png" alt="" class="icon">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_light_off.png" alt="" class="icon">
                 <p>집안 전체 조명<br>OFF</p>
               </li>
             </ol>
@@ -202,17 +252,17 @@
             <h4>저녁에 돌아올 때</h4>
             <ol class="routine_list ty_gap20">
               <li>
-                <img src="src/images/ep13/icon_clock.png" alt="" class="icon">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_clock.png" alt="" class="icon">
                 <p>오후 6시 이후</p>
               </li>
-              <li class="routine_plus" aria-hidden="true"><img src="src/images/ep13/icon_plus.svg" alt=""></li>
+              <li class="routine_plus" aria-hidden="true"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_plus.svg" alt=""></li>
               <li>
-                <img src="src/images/ep13/icon_door.png" alt="" class="icon">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_door.png" alt="" class="icon">
                 <p>스마트 도어락의<br>문 열림 감지</p>
               </li>
-              <li class="routine_arrow" aria-hidden="true"><img src="src/images/ep13/icon_arrow.svg" alt=""></li>
+              <li class="routine_arrow" aria-hidden="true"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_arrow.svg" alt=""></li>
               <li>
-                <img src="src/images/ep13/icon_spotlight.svg" alt="" class="icon">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_spotlight.svg" alt="" class="icon">
                 <p>거울 스팟등<br>벽등 자동 ON</p>
               </li>
             </ol>
@@ -226,26 +276,67 @@
           <div class="swiper common_swiper" data-swiper-view="auto" data-swiper-space-between="20">
             <ul class="swiper-wrapper">
               <li class="swiper-slide">
-                <img src="src/images/ep13/house01_pd01.jpg" alt="LG ThinQ ON AI와 LG 스마트 도어락 제품" class="pd_img">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd01.jpg" alt="LG ThinQ ON AI와 LG 스마트 도어락 제품" class="pd_img">
                 <div class="pd_txt">
                   <span>LG전자</span>
                   <strong>LG ThinQ ON AI + LG 스마트 도어락</strong>
                   <p>조명과 커튼, 에어컨 등의 연동 제어에 활용한 AI홈 허브입니다.</p>
-                  <a href="#" class="pd_link">제품 바로가기</a>
+                  <a href="https://www.lge.co.kr/product/home-iot-product/hmwtzcd?modelId=MD10770923&pdpType=PURCHASE" class="pd_link">제품 바로가기</a>
                 </div>
               </li>
               <li class="swiper-slide">
-                <img src="src/images/ep13/house01_pd02.jpg" alt="LG 스마트 조명 스위치 제품" class="pd_img">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd02.jpg" alt="LG 스마트 조명 스위치 제품" class="pd_img">
                 <div class="pd_txt">
                   <span>LG전자</span>
                   <strong>LG 스마트 조명 스위치</strong>
                   <p>공간별 조명의 점등과 소등을 제어합니다.</p>
                   <div class="pd_link_list">
                     <span>제품 바로가기</span>
-                    <a href="#">1구</a>
-                    <a href="#">2구</a>
-                    <a href="#">3구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcs1w4w">1구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcs2w4w">2구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcs3w4w">3구</a>
                   </div>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd05.jpg" alt="LG 스마트 버튼 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>LG 스마트 버튼</strong>
+                  <p>현관 등에서 일괄 소등을 실행하는 데 활용합니다.</p>
+                  <div class="pd_link_list">
+                    <span>제품 바로가기</span>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcb1b4w">1구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcb2b4w">2구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcb3b4w">3구</a>
+                  </div>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd06.jpg" alt="LG 스마트 플러그 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>LG 스마트 플러그</strong>
+                  <p>서재 스탠드와 침대 머리맡 독서등 제어에 활용합니다.</p>
+                  <a href="https://www.lge.co.kr/home-iot-product/tmcp114w" class="pd_link">제품 바로가기</a>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd07.jpg" alt="LG 모션/조도 센서 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>LG 모션/조도 센서</strong>
+                  <p>현장에 적용된 모션·조도 센서입니다.</p>
+                  <a href="https://www.lge.co.kr/home-iot-product/tmsmaa4w" class="pd_link">제품 바로가기</a>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd08.jpg" alt="LG 공기질 센서 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>LG 공기질 센서</strong>
+                  <p>현장에 적용된 공기질 센서입니다.</p>
+                  <a href="https://www.lge.co.kr/home-iot-product/tmsa2a4w" class="pd_link">제품 바로가기</a>
                 </div>
               </li>
             </ul>
@@ -257,21 +348,48 @@
           <div class="swiper common_swiper" data-swiper-view="auto" data-swiper-space-between="20">
             <ul class="swiper-wrapper">
               <li class="swiper-slide">
-                <img src="src/images/ep13/house01_pd03.jpg" alt="STEM 베이직 냉장고 Fit &amp; Max 601L 제품" class="pd_img">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd03.jpg" alt="STEM 베이직 냉장고 Fit &amp; Max 601L 제품" class="pd_img">
                 <div class="pd_txt">
                   <span>LG전자</span>
                   <strong>STEM 베이직 냉장고 Fit &amp; Max 601L</strong>
                   <p>주방 가구와 나란히 배치한 냉장고입니다.</p>
-                  <a href="#" class="pd_link">제품 바로가기</a>
+                  <a href="https://www.lge.co.kr/refrigerators/m626gbb052" class="pd_link">제품 바로가기</a>
                 </div>
               </li>
               <li class="swiper-slide">
-                <img src="src/images/ep13/house01_pd04.jpg" alt="김치톡톡 Fit &amp; Max 480L 제품" class="pd_img">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd04.jpg" alt="김치톡톡 Fit &amp; Max 480L 제품" class="pd_img">
                 <div class="pd_txt">
                   <span>LG전자</span>
                   <strong>김치톡톡 Fit &amp; Max 480L</strong>
                   <p>냉장고와 함께 주방 수납의 일체감을 고려해 배치했습니다.</p>
-                  <a href="#" class="pd_link">제품 바로가기</a>
+                  <a href="https://www.lge.co.kr/product/kimchi-refrigerators/z484gbb172" class="pd_link">제품 바로가기</a>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd09.jpg" alt="퓨리케어 정수기 듀얼 냉온정 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>퓨리케어 정수기 (듀얼, 냉온정)</strong>
+                  <p>주방에 적용한 냉온정 정수기입니다.</p>
+                  <a href="https://www.lge.co.kr/water-purifiers/wu923as" class="pd_link">제품 바로가기</a>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd10.jpg" alt="광파오븐 32L 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>광파오븐 32L</strong>
+                  <p>주방에 적용한 광파오븐입니다.</p>
+                  <a href="https://www.lge.co.kr/product/microwaves-and-ovens/mlj32ewso" class="pd_link">제품 바로가기</a>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd11.jpg" alt="QNED TV 스탠드형 217cm 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>QNED TV (스탠드형) 217cm</strong>
+                  <p>거실에 적용한 QNED TV입니다.</p>
+                  <a href="https://www.lge.co.kr/tvs/86qned85tka-wall" class="pd_link">제품 바로가기</a>
                 </div>
               </li>
             </ul>
@@ -287,8 +405,70 @@
           <span class="house_label">2. 도곡아이파크 64평</span>
           <h2>한 지붕 아래, 서로 다른<br>일상을 위한 AI홈</h2>
         </div>
-        <div class="house_visual"><img src="src/images/ep13/house02_visual.jpg" alt="밝은 우드 바닥과 뉴트럴 톤 벽면의 도곡아이파크 64평 거실"></div>
-        <div class="house_plan"><img src="src/images/ep13/house02_plan.jpg" alt="벽면 스위치 위치를 표시한 도곡아이파크 64평 평면도"></div>
+        <div class="house_visual"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_visual.jpg" alt="밝은 우드 바닥과 뉴트럴 톤 벽면의 도곡아이파크 64평 거실"></div>
+        <div class="house_plan">
+          <div class="plan_tab" role="tablist" aria-label="도곡아이파크 64평 AI홈 기기 위치">
+            <button type="button" role="tab" class="ty_switch on" aria-selected="true" aria-controls="house02_plan_map">벽면<br>스위치</button>
+            <button type="button" role="tab" class="ty_plug" aria-selected="false" aria-controls="house02_plan_map">스마트<br>플러그</button>
+            <button type="button" role="tab" class="ty_humidity" aria-selected="false" aria-controls="house02_plan_map">온습도<br>센서</button>
+            <button type="button" role="tab" class="ty_button" aria-selected="false" aria-controls="house02_plan_map">스마트<br>버튼</button>
+            <button type="button" role="tab" class="ty_heyhome" aria-selected="false" aria-controls="house02_plan_map">헤이홈<br>도어락/허브</button>
+          </div>
+          <div class="plan_map" id="house02_plan_map" role="tabpanel">
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_plan.jpg" alt="도곡아이파크 64평 평면도">
+            <div class="pin_group ty_switch on">
+              <p class="blind">벽면 스위치 위치 23곳</p>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <div class="pin_group ty_plug">
+              <p class="blind">스마트 플러그 위치 3곳</p>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <div class="pin_group ty_humidity">
+              <p class="blind">온습도 센서 위치 3곳</p>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <div class="pin_group ty_button">
+              <p class="blind">스마트 버튼 위치 5곳</p>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+            <div class="pin_group ty_heyhome">
+              <p class="blind">헤이홈 도어락과 허브 위치 2곳</p>
+              <span class="pin" aria-hidden="true"></span>
+              <span class="pin" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
         <div class="house_txt layout_inner">
           <p>60대 부부와 성인이 된 두 딸, 반려묘가 함께 생활하는 64평 아파트입니다. 거실을 중심으로 부모와 자녀의 생활 공간을 나누고, 운동방과 음악 감상실을 별도로 마련해 가족의 다양한 취미를 반영했습니다.</p>
           <p>평소 IoT에 관심이 많았던 고객의 요청으로 리모델링과 함께 AI홈을 구축했습니다. LG ThinQ를 기반으로 다양한 기기를 연동해 넓은 집 안에서도 스위치와 앱, 음성 등 여러 방식으로 조명과 가전을 제어할 수 있도록 구성했습니다.</p>
@@ -309,9 +489,10 @@
         <div class="ep13_slider">
           <div class="swiper common_swiper" data-swiper-view="1.1819" data-swiper-space-between="0">
             <ul class="swiper-wrapper">
-              <li class="swiper-slide"><img src="src/images/ep13/house02_living01.jpg" alt="뉴트럴 톤 벽면과 밝은 우드 바닥으로 마감한 거실"></li>
-              <li class="swiper-slide"><img src="src/images/ep13/house02_living02.jpg" alt="깊이 있는 우드 컬러 가구를 적용한 주방"></li>
-              <li class="swiper-slide"><img src="src/images/ep13/house02_living03.jpg" alt="가구 조명과 간접조명이 켜진 다이닝 공간"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_living01.jpg" alt="뉴트럴 톤 벽면과 밝은 우드 바닥으로 마감한 거실"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_living02.jpg" alt="깊이 있는 우드 컬러 가구를 적용한 주방"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_living03.jpg" alt="가구 조명과 간접조명이 켜진 다이닝 공간"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_living04.jpg" alt=""></li>              
             </ul>
             <div class="scr_bar"></div>
           </div>
@@ -324,11 +505,11 @@
         <div class="aiot_list layout_inner">
           <div class="aiot_point ty_gap32">
             <p class="point_tit"><strong>AIoT Point 1.</strong><span>주방 조명 일괄 점등</span></p>
-            <img src="src/images/ep13/house02_aiot01.png" alt="음성 명령으로 주방의 주등, 간접 조명, 가구 조명을 한꺼번에 켜는 구성도">
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_aiot01.png" alt="음성 명령으로 주방의 주등, 간접 조명, 가구 조명을 한꺼번에 켜는 구성도">
           </div>
           <div class="aiot_point">
             <p class="point_tit"><strong>AIoT Point 2.</strong><span>리모컨 없이 에어컨 제어</span></p>
-            <img src="src/images/ep13/house02_aiot02.png" alt="음성이나 LG ThinQ 앱으로 거실과 주방의 시스템 에어컨을 제어하는 구성도">
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_aiot02.png" alt="음성이나 LG ThinQ 앱으로 거실과 주방의 시스템 에어컨을 제어하는 구성도">
           </div>
         </div>
       </article>
@@ -340,9 +521,9 @@
         <div class="ep13_slider">
           <div class="swiper common_swiper" data-swiper-view="1.1819" data-swiper-space-between="0">
             <ul class="swiper-wrapper">
-              <li class="swiper-slide"><img src="src/images/ep13/house02_bathroom01.jpg" alt="석재 질감의 뉴트럴 톤으로 마감한 욕실"></li>
-              <li class="swiper-slide"><img src="src/images/ep13/house02_bathroom02.jpg" alt="거울 주변에 간접조명을 설치한 욕실 세면대"></li>
-              <li class="swiper-slide"><img src="src/images/ep13/house02_bathroom03.jpg" alt="온습도 센서와 스마트 벽면 스위치를 연동한 욕실"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_bathroom01.jpg" alt="석재 질감의 뉴트럴 톤으로 마감한 욕실"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_bathroom02.jpg" alt="거울 주변에 간접조명을 설치한 욕실 세면대"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_bathroom03.jpg" alt="온습도 센서와 스마트 벽면 스위치를 연동한 욕실"></li>
             </ul>
             <div class="scr_bar"></div>
           </div>
@@ -354,8 +535,8 @@
         </div>
         <div class="aiot_list layout_inner">
           <div class="aiot_point">
-            <p class="point_tit"><strong>AIoT Point 1.</strong><span>습도에 따른 환풍기 자동 종료</span></p>
-            <img src="src/images/ep13/house02_aiot03.png" alt="온습도 센서가 습도를 감지해 기준 이하가 되면 욕실 환풍기를 자동으로 끄는 구성도">
+            <p class="point_tit"><strong>AIoT Point 3.</strong><span>습도에 따른 환풍기 자동 종료</span></p>
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_aiot03.png" alt="온습도 센서가 습도를 감지해 기준 이하가 되면 욕실 환풍기를 자동으로 끄는 구성도">
           </div>
         </div>
       </article>
@@ -367,9 +548,9 @@
         <div class="ep13_slider">
           <div class="swiper common_swiper" data-swiper-view="1.1819" data-swiper-space-between="0">
             <ul class="swiper-wrapper">
-              <li class="swiper-slide"><img src="src/images/ep13/house02_listening01.jpg" alt="짙은 우드 마감의 LP 수납장과 턴테이블을 둔 음악 감상실"></li>
-              <li class="swiper-slide"><img src="src/images/ep13/house02_listening02.jpg" alt="가구 내부 간접조명이 켜진 LP 수납장"></li>
-              <li class="swiper-slide"><img src="src/images/ep13/house02_listening03.jpg" alt="상부 조명과 간접조명이 함께 켜진 턴테이블 주변"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_listening01.jpg" alt="짙은 우드 마감의 LP 수납장과 턴테이블을 둔 음악 감상실"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_listening02.jpg" alt="가구 내부 간접조명이 켜진 LP 수납장"></li>
+              <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_listening03.jpg" alt="상부 조명과 간접조명이 함께 켜진 턴테이블 주변"></li>
             </ul>
             <div class="scr_bar"></div>
           </div>
@@ -381,17 +562,17 @@
         </div>
         <div class="aiot_list layout_inner">
           <div class="aiot_point">
-            <p class="point_tit"><strong>AIoT Point 1.</strong><span>음악 감상을 위한 조명 연출</span></p>
-            <img src="src/images/ep13/house02_aiot04.png" alt="벽면 스위치 한 번으로 LP장 간접조명과 상부 조명을 함께 켜는 구성도">
+            <p class="point_tit"><strong>AIoT Point 4.</strong><span>음악 감상을 위한 조명 연출</span></p>
+            <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_aiot04.png" alt="벽면 스위치 한 번으로 LP장 간접조명과 상부 조명을 함께 켜는 구성도">
           </div>
         </div>
       </article>
 
       <article class="ep13_diagnosis">
-        <div class="space_img"><img src="src/images/ep13/house02_family.jpg" alt="가족이 함께 사용하는 도곡아이파크 64평 거실 전경"></div>
+        <div class="space_img"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_family.jpg" alt="가족이 함께 사용하는 도곡아이파크 64평 거실 전경"></div>
         <div class="diagnosis_box layout_inner">
           <div class="txt_box">
-            <i class="dqm"></i>
+            <i class="dqm_black"></i>
             <h3>기대 이상의<br>편리함을 발견한 가족</h3>
             <p>처음 AI홈을 계획할 때 첫째 딸이 기대했던 것은 누운 상태에서도 조명이나 에어컨을 켜고 끌 수 있는 편리함이었습니다. 실제로 생활해보니 전동 커튼과 에어컨 자동화에서도 높은 만족감을 느꼈습니다.</p>
             <p>여름 내내 에어컨 리모컨을 한 번도 사용하지 않았다는 첫째 딸은 욕실 환풍기 자동 종료도 즐겨 사용하는 기능으로 꼽았습니다. 어머니는 조명과 에어컨을 주로 음성으로 제어하고, 둘째 딸은 LP장과 상부 조명이 함께 켜지는 방의 분위기를 특히 좋아합니다.</p>
@@ -400,17 +581,17 @@
             <h4>가족마다 즐겨 사용하는 AI홈 기능</h4>
             <ul class="family_list">
               <li>
-                <img src="src/images/ep13/icon_voice.png" alt="" class="icon">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_voice.png" alt="" class="icon">
                 <strong>어머니</strong>
                 <p>조명·에어컨 음성 제어</p>
               </li>
               <li>
-                <img src="src/images/ep13/icon_drop.png" alt="" class="icon">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_drop.png" alt="" class="icon">
                 <strong>첫째 딸</strong>
                 <p>욕실 환풍기 자동 종료</p>
               </li>
               <li>
-                <img src="src/images/ep13/icon_music.png" alt="" class="icon">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/icon_music.png" alt="" class="icon">
                 <strong>둘째 딸</strong>
                 <p>음악감상실 조명 연동</p>
               </li>
@@ -425,26 +606,58 @@
           <div class="swiper common_swiper" data-swiper-view="auto" data-swiper-space-between="20">
             <ul class="swiper-wrapper">
               <li class="swiper-slide">
-                <img src="src/images/ep13/house02_pd01.jpg" alt="LG ThinQ ON 제품" class="pd_img">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_pd01.jpg" alt="LG ThinQ ON 제품" class="pd_img">
                 <div class="pd_txt">
                   <span>LG전자</span>
                   <strong>LG ThinQ ON</strong>
                   <p>음성 명령과 스마트홈 기기 연동에 활용한 AI홈 허브입니다.</p>
-                  <a href="#" class="pd_link">제품 바로가기</a>
+                  <a href="https://www.lge.co.kr/home-iot-product/hmak4w" class="pd_link">제품 바로가기</a>
                 </div>
               </li>
               <li class="swiper-slide">
-                <img src="src/images/ep13/house01_pd02.jpg" alt="LG 스마트 조명 스위치 제품" class="pd_img">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd02.jpg" alt="LG 스마트 조명 스위치 제품" class="pd_img">
                 <div class="pd_txt">
                   <span>LG전자</span>
                   <strong>LG 스마트 조명 스위치</strong>
                   <p>공간별 조명 제어에 활용합니다.</p>
                   <div class="pd_link_list">
                     <span>제품 바로가기</span>
-                    <a href="#">1구</a>
-                    <a href="#">2구</a>
-                    <a href="#">3구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcs1w4w">1구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcs2w4w">2구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcs3w4w">3구</a>
                   </div>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd05.jpg" alt="LG 스마트 버튼 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>LG 스마트 버튼</strong>
+                  <p>현장에 적용된 스마트 버튼입니다.</p>
+                  <div class="pd_link_list">
+                    <span>제품 바로가기</span>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcb1b4w">1구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcb2b4w">2구</a>
+                    <a href="https://www.lge.co.kr/home-iot-product/tmcb3b4w">3구</a>
+                  </div>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house01_pd06.jpg" alt="LG 스마트 플러그 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>LG 스마트 플러그</strong>
+                  <p>음악감상실 조명 연동에 활용합니다.</p>
+                  <a href="https://www.lge.co.kr/home-iot-product/tmcp114w" class="pd_link">제품 바로가기</a>
+                </div>
+              </li>
+              <li class="swiper-slide">
+                <img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/house02_pd02.jpg" alt="LG 온습도 센서 제품" class="pd_img">
+                <div class="pd_txt">
+                  <span>LG전자</span>
+                  <strong>LG 온습도 센서</strong>
+                  <p>욕실 습도를 측정해 환풍기 자동 종료 루틴에 활용합니다.</p>
+                  <a href="https://www.lge.co.kr/home-iot-product/tmstaa4w" class="pd_link">제품 바로가기</a>
                 </div>
               </li>
             </ul>
@@ -459,7 +672,13 @@
         <h2 class="tit ep13_en">Expert Insight</h2>
       </div>
       <article>
-        <div class="img_box"><img src="src/images/ep13/expert01.jpg" alt="현관 벽면에 설치한 스마트 스위치와 간접조명"></div>
+        <div class="swiper common_swiper" data-swiper-view="1.1242" data-swiper-space-between="12">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/expert01a.jpg" alt="현관 벽면에 설치한 스마트 스위치"></li>
+            <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/expert01b.jpg" alt="식탁 옆 벽면에 설치한 스마트 스위치와 조명"></li>
+          </ul>
+          <div class="scr_bar ty_white"></div>
+        </div>
         <div class="txt_box">
           <h3>생활 동선에 맞춘<br>스마트 스위치 배치</h3>
           <p>스위치 위치를 정하기 전, 외출이나 귀가, 취침 등 매일 반복하는 행동부터 살펴보는 것이 좋습니다. 자주 사용하는 기기와 조작하는 장소를 파악한 뒤 벽면 스위치와 스마트 버튼 중 어느 방식이 편리한지 검토합니다.</p>
@@ -468,8 +687,8 @@
       <article>
         <div class="swiper common_swiper" data-swiper-view="1.1242" data-swiper-space-between="12">
           <ul class="swiper-wrapper">
-            <li class="swiper-slide"><img src="src/images/ep13/expert02a.jpg" alt="조명과 전원 위치를 고려해 제작한 우드 맞춤 가구"></li>
-            <li class="swiper-slide"><img src="src/images/ep13/expert02b.jpg" alt="내부 간접조명을 설치한 맞춤 수납 가구"></li>
+            <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/expert02a.jpg" alt="조명과 전원 위치를 고려해 제작한 우드 맞춤 가구"></li>
+            <li class="swiper-slide"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/expert02b.jpg" alt="내부 간접조명을 설치한 맞춤 수납 가구"></li>
           </ul>
           <div class="scr_bar ty_white"></div>
         </div>
@@ -505,28 +724,28 @@
       <div class="swiper common_swiper" data-swiper-view="1.4" data-swiper-space-between="8">
         <ul class="swiper-wrapper">
           <li class="swiper-slide">
+            <a href="https://homestyle.lge.co.kr/exhibition/detail?exhibitionId=2611002050">
+              <div class="img_box">
+                <img
+                  src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/recommended_contents01.png"
+                  alt="추천 콘텐츠 오피니언 칼럼 Ep.12 색과 여백의 조화가 돋보이는 48평 아파트">
+              </div>
+              <div class="txt_box">
+                <span>오피니언 칼럼</span>
+                <h3>Ep.12 색과 여백의 조화가 돋보이는 48평 아파트</h3>
+              </div>
+            </a>
+          </li>
+          <li class="swiper-slide">
             <a href="https://homestyle.lge.co.kr/exhibition/detail?exhibitionId=2610001898">
               <div class="img_box">
                 <img
-                  src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep12/recommended_contents02.jpg"
+                  src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/recommended_contents02.jpg"
                   alt="추천 콘텐츠 오피니언 칼럼 Ep.11 함께하는 시간과 가족의 취향을 담아낸 네 집">
               </div>
               <div class="txt_box">
                 <span>오피니언 칼럼</span>
                 <h3>Ep.11 함께하는 시간과 가족의 취향을 담아낸 네 집</h3>
-              </div>
-            </a>
-          </li>
-          <li class="swiper-slide">
-            <a href="https://homestyle.lge.co.kr/exhibition/detail?exhibitionId=2609001753">
-              <div class="img_box">
-                <img
-                  src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep12/recommended_contents01.jpg"
-                  alt="추천 콘텐츠 오피니언 칼럼 Ep.10 사는 방식에 맞춰 공간의 공식을 바꾼 네 집">
-              </div>
-              <div class="txt_box">
-                <span>오피니언 칼럼</span>
-                <h3>Ep.10 사는 방식에 맞춰 공간의 공식을 바꾼 네 집</h3>
               </div>
             </a>
           </li>
@@ -536,7 +755,7 @@
     </section>
 
     <section id="consultation" class="pd_b">
-      <div class="visual_box"><img src="src/images/ep13/consultation.jpg" alt="LG전자 × 아파트멘터리 LIFE LAYER SPECIAL"></div>
+      <div class="visual_box"><img src="https://www.lge.co.kr/home_style_pages/opinion_column/src/images/ep13/consultation.jpg" alt="LG전자 × 아파트멘터리 LIFE LAYER SPECIAL"></div>
       <div class="txt_box layout_inner">
         <p>
           <strong>공간의 디자인부터 일상의 편리함까지</strong>
