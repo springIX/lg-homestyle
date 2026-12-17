@@ -147,6 +147,18 @@ main {
   color: #fff;
   background-color: #000;
 }
+.brandstory_container .gray_cont {
+  color: #fff;
+  background-color: #444;
+}
+.brandstory_container .gray_cont .tit_box_ty2 .sub_tit {
+  color: #C7C7CC;
+  opacity: 1;
+}
+.brandstory_container .gray_cont .tit_box_ty2 .tit {
+  color: #fff;
+  opacity: 1;
+}
 .brandstory_container .oswald {
   font-family: "Oswald", sans-serif;
 }
