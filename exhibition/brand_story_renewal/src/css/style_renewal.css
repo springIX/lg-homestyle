@@ -405,6 +405,16 @@ main {
 .brandstory_container section#collection.ty_series.ty_white .tit_box *, .brandstory_container section#collection.ty_series.ty_white .series_txt * {
   color: #fff;
 }
+.brandstory_container section#collection.ty_series.ty_black .tit_box *,
+.brandstory_container section#collection.ty_series.ty_black .series_txt * {
+  color: #000;
+}
+.brandstory_container section#collection.ty_series.ty_black .tit_box .sub_tit,
+.brandstory_container section#collection.ty_series.ty_black .tit_box .sub_tit *,
+.brandstory_container section#collection.ty_series.ty_black .series_txt .sub_tit,
+.brandstory_container section#collection.ty_series.ty_black .series_txt .sub_tit * {
+  color: #666;
+}
 .brandstory_container section#collection.ty_series .bg_series {
   position: absolute;
   top: 0;
@@ -429,6 +439,22 @@ main {
   position: relative;
   padding: 20px;
   background-color: #fff;
+}
+.brandstory_container section#collection.ty_series.ty_illom {
+  background-image: linear-gradient(to bottom, #ebe5cc 223px, transparent 263px);
+}
+.brandstory_container section#collection.ty_series.ty_illom .bg_series {
+  top: 143px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 80px);
+  mask-image: linear-gradient(to bottom, transparent, #000 80px);
+}
+.brandstory_container section#collection.ty_series.ty_illom .series_txt {
+  min-height: 800px;
+}
+@media (max-width: 780px) {
+  .brandstory_container section#collection.ty_series.ty_illom .series_txt {
+    min-height: calc(128.2051282051vw + 2px);
+  }
 }
 .brandstory_container section#collection .tit_box {
   position: relative;

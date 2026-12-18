@@ -198,12 +198,34 @@ main { background-color: #F9F9F9;}
         &.ty_white{
           .tit_box *, .series_txt *{ color: #fff;}
         }
+        &.ty_black {
+          .tit_box *,
+          .series_txt * {
+            color: #000;
+          }
+
+          .tit_box,
+          .series_txt {
+            .sub_tit,
+            .sub_tit * {
+              color: #666;
+            }
+          }
+        }       
         .bg_series{ position: absolute; top: 0; left: 0; width: 100%;}
         .series_txt{ text-align: center; position: relative; min-height: 600px; padding-bottom: 20px;
           p{ color: #666;}
           @include screen("mo") { min-height: 90vw;}
         }
         .pd_wrap{ position: relative; padding: 20px; background-color: #fff;}
+        &.ty_illom {
+          background-image: linear-gradient(to bottom, #ebe5cc 223px, transparent 263px);
+          .bg_series { top: 143px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 80px); mask-image: linear-gradient(to bottom, transparent, #000 80px); }
+          .series_txt { min-height: 800px; }
+          @include screen("mo") {
+            .series_txt { min-height: calc(100vw * 500 / 390 + 2px); }
+          }
+        }
       }
       .tit_box{ position: relative;}
       .txt_box{
