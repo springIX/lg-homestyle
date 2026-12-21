@@ -1640,21 +1640,63 @@
         let dragStartX = 0;
         let dragStartScroll = 0;
         let suppressClick = false;
+        let lastDragX = 0;
+        let lastDragTime = 0;
+        let dragVelocity = 0;
+        let momentumFrame = null;
+
+        const maxReleaseDelay = 85; // 마지막 움직임 이후 허용 시간(ms)
+        const minVelocity = 0.03; // px/ms
+        const maxVelocity = 2.5;
+        const momentumTime = 220; // 값이 클수록 오래 미끄러짐(ms)
+
+        function stopMomentum() {
+          if (momentumFrame === null) return;
+          cancelAnimationFrame(momentumFrame);
+          momentumFrame = null;
+          if (!dragArea && !tabBar.matches(':hover')) isBrowsingTabs = false;
+        }
+
+        function startMomentum(area, velocity, lastFrameTime) {
+          let position = area.scrollLeft;
+
+          function step(now) {
+            const elapsed = Math.max(0, now - lastFrameTime);
+            const decay = Math.exp(-elapsed / momentumTime);
+            const maxScroll = Math.max(0, area.scrollWidth - area.clientWidth);
+            position = Math.max(0, Math.min(position + velocity * momentumTime * (1 - decay), maxScroll));
+            area.scrollTo({ left: position, behavior: 'instant' });
+
+            velocity *= decay;
+            lastFrameTime = now;
+            if (position <= 0 || position >= maxScroll || Math.abs(velocity) < minVelocity) {
+              stopMomentum();
+              return;
+            }
+            momentumFrame = requestAnimationFrame(step);
+          }
+
+          momentumFrame = requestAnimationFrame(step);
+        }
 
         function onMouseDown(e) {
           if (e.button !== 0) return;
+          stopMomentum();
           suppressClick = false;
           const area = getScrollContainer();
           if (area.scrollWidth <= area.clientWidth) return;
           dragArea = area;
           dragStartX = e.clientX;
           dragStartScroll = area.scrollLeft;
+          lastDragX = e.clientX;
+          lastDragTime = performance.now();
+          dragVelocity = 0;
         }
 
         function onMouseMove(e) {
           if (!dragArea) return;
           if (!(e.buttons & 1)) {
-            onMouseUp();
+            onBlur();
             return;
           }
           const distance = e.clientX - dragStartX;
@@ -1662,12 +1704,42 @@
           suppressClick = true;
           isBrowsingTabs = true;
           e.preventDefault();
+
+          if (e.clientX !== lastDragX) {
+            const now = performance.now();
+            const elapsed = now - lastDragTime;
+            const velocity = (lastDragX - e.clientX) / Math.max(8, elapsed);
+            const boundedVelocity = Math.max(-maxVelocity, Math.min(velocity, maxVelocity));
+
+            dragVelocity = elapsed > maxReleaseDelay || dragVelocity * boundedVelocity <= 0
+              ? boundedVelocity
+              : dragVelocity * 0.35 + boundedVelocity * 0.65;
+            lastDragX = e.clientX;
+            lastDragTime = now;
+          }
+
           dragArea.scrollTo({ left: dragStartScroll - distance, behavior: 'instant' });
         }
 
-        function onMouseUp() {
+        function onMouseUp(e) {
+          if (e.button !== 0 || !dragArea) return;
+          const area = dragArea;
+          const now = performance.now();
           dragArea = null;
-          if (!tabBar.matches(':hover')) isBrowsingTabs = false;
+
+          if (suppressClick && now - lastDragTime <= maxReleaseDelay
+            && Math.abs(dragVelocity) >= minVelocity
+            && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            startMomentum(area, dragVelocity, now);
+          } else if (!tabBar.matches(':hover')) {
+            isBrowsingTabs = false;
+          }
+        }
+
+        function onBlur() {
+          dragArea = null;
+          stopMomentum();
+          isBrowsingTabs = false;
         }
 
         function onDragStart(e) {
@@ -1675,17 +1747,21 @@
         }
 
         function onMouseLeave() {
-          if (!dragArea) isBrowsingTabs = false;
+          if (!dragArea && momentumFrame === null) isBrowsingTabs = false;
         }
 
         function onClickCapture(e) {
-          if (!suppressClick || e.detail === 0) return;
+          if (!suppressClick || e.detail === 0) {
+            stopMomentum();
+            return;
+          }
           suppressClick = false;
           e.preventDefault();
           e.stopImmediatePropagation();
         }
 
         function onWheel(e) {
+          stopMomentum();
           if (e.ctrlKey || e.shiftKey || e.defaultPrevented || !e.cancelable) return;
           const mode = e.deltaMode;
           if (!e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -1713,16 +1789,17 @@
         tabBar.addEventListener('mouseleave', onMouseLeave);
         window.addEventListener('mousemove', onMouseMove);
         window.addEventListener('mouseup', onMouseUp);
-        window.addEventListener('blur', onMouseUp);
+        window.addEventListener('blur', onBlur);
         tabBar.addEventListener('click', onClickCapture, true);
         tabBar.addEventListener('wheel', onWheel, { passive: false });
         tabBar._scrollNavTabCleanup = function () {
+          onBlur();
           tabBar.removeEventListener('mousedown', onMouseDown);
           tabBar.removeEventListener('dragstart', onDragStart);
           tabBar.removeEventListener('mouseleave', onMouseLeave);
           window.removeEventListener('mousemove', onMouseMove);
           window.removeEventListener('mouseup', onMouseUp);
-          window.removeEventListener('blur', onMouseUp);
+          window.removeEventListener('blur', onBlur);
           tabBar.removeEventListener('click', onClickCapture, true);
           tabBar.removeEventListener('wheel', onWheel);
         };
@@ -1768,7 +1845,7 @@
     }
     //261214 네비게이션 탭 수정 끝
 
-    
+
     function initHomeStyle() {
       if (initialized) return;
 
