@@ -52,6 +52,9 @@
   .pb_0{padding-bottom: 0;}
   .pt_0{padding-top: 0;}
   .black_cont{ background-color: #000; color: #fff;}
+  .btn{ display: flex; align-items: center; justify-content: center; gap: 2rem; white-space: nowrap; width: 100%; height: 48rem; line-height: 48rem; background-color: #111; border-radius: 8rem; color: #fff; font-weight: 600; @include font-size(15rem);
+    &.ty_arr::after{ content: ''; width: 20rem; height: 20rem; background: url(../images/arr.png)no-repeat center center / contain;}
+  }
   /* //PUBLIC PUBLIC PUBLIC PUBLIC PUBLIC PUBLIC */
   
   section{ position: relative; overflow: hidden; padding: 40rem $layout_pd;
