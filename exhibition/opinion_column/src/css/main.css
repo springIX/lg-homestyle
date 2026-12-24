@@ -1493,17 +1493,20 @@
   font-size: clamp(8px, 13rem, 9999rem);
   font-weight: 700;
   line-height: 20rem;
+  letter-spacing: -0.02em;
 }
 .opinion_column.ep13 #key_visual > .tit_box .ep_tag .tit_box span {
   font-size: clamp(8px, 13rem, 9999rem);
   font-weight: 700;
+  letter-spacing: -0.02em;
   border-right: 1px solid rgba(17, 17, 17, 0.4);
-  padding-right: 6rem;
-  margin-right: 6rem;
+  padding-right: 4rem;
+  margin-right: 4rem;
 }
 .opinion_column.ep13 #key_visual > .tit_box .ep_tag .tit_box strong {
   font-size: clamp(8px, 12rem, 9999rem);
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .opinion_column.ep13 #key_visual > .tit_box h2 {
   font-size: clamp(8px, 28rem, 9999rem);
@@ -1518,11 +1521,20 @@
   border-top: 2px solid #111;
   border-bottom: 2px solid #111;
 }
-.opinion_column.ep13 #key_visual .img_box img + img {
+.opinion_column.ep13 #key_visual .img_box > div {
+  display: flex;
+}
+.opinion_column.ep13 #key_visual .img_box > div + div {
   border-top: 2px solid #111;
+}
+.opinion_column.ep13 #key_visual .img_box img {
+  display: block;
+  width: 50%;
+  height: auto;
 }
 .opinion_column.ep13 #key_visual .address {
   margin-top: 12rem;
+  letter-spacing: -0.03em;
 }
 .opinion_column.ep13 #curation {
   padding-top: 40rem;
@@ -1533,22 +1545,21 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12rem;
+  gap: 24rem;
   padding: 20rem 0;
 }
 .opinion_column.ep13 #curation .ep13_collab .logo {
-  width: 164rem;
+  width: 169rem;
 }
 .opinion_column.ep13 #curation .ep13_collab h2 {
-  font-size: clamp(8px, 32rem, 9999rem);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  width: 238rem;
 }
 .opinion_column.ep13 #curation .introduce {
   margin-top: 10rem;
 }
 .opinion_column.ep13 #curation .introduce p {
   line-height: 1.6;
+  letter-spacing: -0.01em;
 }
 .opinion_column.ep13 #curation .introduce .hashtag {
   max-width: 300rem;
@@ -1563,12 +1574,11 @@
 .opinion_column.ep13 .ep13_house.ty_house02.edge_cont::before, .opinion_column.ep13 .ep13_house.ty_house02 .house_intro {
   background-color: #a3bce1;
 }
-.opinion_column.ep13 .ep13_house.ty_house02 .house_label::after {
-  left: 0;
-  right: 0;
-}
 .opinion_column.ep13 .ep13_house.ty_house02 .house_plan .plan_tab {
-  gap: 32rem;
+  gap: 21rem;
+}
+.opinion_column.ep13 .ep13_house.ty_house02 .ep13_product .swiper-wrapper {
+  min-height: 342rem;
 }
 .opinion_column.ep13 .ep13_house .house_tit {
   padding: 40rem 0;
@@ -1587,8 +1597,8 @@
 .opinion_column.ep13 .ep13_house .house_tit .house_label::after {
   content: "";
   position: absolute;
-  left: -5rem;
-  right: -5rem;
+  left: 0;
+  right: 0;
   top: 15rem;
   height: 2px;
   background-color: #111;
@@ -1639,7 +1649,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 48rem;
+  gap: 40rem;
   height: 52rem;
   margin-bottom: 4rem;
 }
@@ -1663,6 +1673,7 @@
   width: 16rem;
   height: 16rem;
   background: no-repeat center center/contain;
+  mix-blend-mode: hard-light;
   visibility: hidden;
 }
 .opinion_column.ep13 .ep13_house .house_plan .plan_tab button.on {
@@ -1808,8 +1819,8 @@
   top: 36.556%;
 }
 .opinion_column.ep13 .ep13_house.ty_house01 .pin_group.ty_heyhome .pin:nth-of-type(2) {
-  left: 76.41%;
-  top: 55.287%;
+  left: 54.872%;
+  top: 36.254%;
 }
 .opinion_column.ep13 .ep13_house.ty_house02 .pin_group.ty_switch .pin:nth-of-type(1) {
   left: 48.974%;
@@ -1948,12 +1959,8 @@
   top: 72.205%;
 }
 .opinion_column.ep13 .ep13_house.ty_house02 .pin_group.ty_heyhome .pin:nth-of-type(1) {
-  left: 65.897%;
-  top: 25.68%;
-}
-.opinion_column.ep13 .ep13_house.ty_house02 .pin_group.ty_heyhome .pin:nth-of-type(2) {
-  left: 68.974%;
-  top: 29.003%;
+  left: 44.872%;
+  top: 36.858%;
 }
 .opinion_column.ep13 .ep13_house .house_txt {
   padding-bottom: 60rem;
@@ -1967,6 +1974,7 @@
 }
 .opinion_column.ep13 .ep13_house .house_txt p {
   line-height: 1.6;
+  letter-spacing: -0.01em;
 }
 .opinion_column.ep13 .ep13_house .house_txt p + p {
   margin-top: 22rem;
@@ -2002,6 +2010,7 @@
   font-size: clamp(8px, 20rem, 9999rem);
   font-weight: 500;
   line-height: 24rem;
+  letter-spacing: -0.02em;
 }
 .opinion_column.ep13 .ep13_space .ep13_slider {
   overflow: hidden;
@@ -2027,6 +2036,7 @@
   margin-top: 24rem;
   color: #444;
   line-height: 1.6;
+  letter-spacing: -0.01em;
 }
 .opinion_column.ep13 .ep13_space .space_txt p + p {
   margin-top: 22rem;
@@ -2061,6 +2071,10 @@
   padding-top: 12rem;
   font-weight: 700;
   line-height: 18rem;
+  letter-spacing: -0.02em;
+}
+.opinion_column.ep13 .ep13_space .aiot_point .point_tit strong {
+  font-weight: inherit;
 }
 .opinion_column.ep13 .ep13_space .aiot_point img {
   margin-top: 40rem;
@@ -2094,6 +2108,7 @@
 .opinion_column.ep13 .ep13_diagnosis .txt_box p {
   margin-top: 24rem;
   line-height: 1.6;
+  letter-spacing: -0.02em;
 }
 .opinion_column.ep13 .ep13_diagnosis .txt_box p + p {
   margin-top: 22rem;
@@ -2108,6 +2123,7 @@
   padding-top: 12rem;
   font-weight: 700;
   line-height: 18rem;
+  letter-spacing: -0.02em;
 }
 .opinion_column.ep13 .ep13_diagnosis .routine_list {
   display: flex;
@@ -2132,6 +2148,7 @@
   font-size: clamp(8px, 12rem, 9999rem);
   font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 .opinion_column.ep13 .ep13_diagnosis .routine_list .routine_arrow img {
   width: 16rem;
@@ -2146,6 +2163,7 @@
   padding-top: 14rem;
   font-weight: 700;
   line-height: 18rem;
+  letter-spacing: -0.02em;
 }
 .opinion_column.ep13 .ep13_diagnosis .family_list {
   display: flex;
@@ -2172,6 +2190,7 @@
   margin-top: 4rem;
   font-size: clamp(8px, 12rem, 9999rem);
   line-height: 16rem;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .opinion_column.ep13 .ep13_product {
@@ -2187,6 +2206,7 @@
   font-size: clamp(8px, 22rem, 9999rem);
   font-weight: 600;
   line-height: 30rem;
+  letter-spacing: -0.015em;
 }
 .opinion_column.ep13 .ep13_product .swiper {
   margin: 20rem 20rem 0;
@@ -2200,6 +2220,7 @@
 .opinion_column.ep13 .ep13_product .pd_txt {
   margin-top: 16rem;
   line-height: 1.5;
+  letter-spacing: -0.01em;
 }
 .opinion_column.ep13 .ep13_product .pd_txt > span {
   font-size: clamp(8px, 12rem, 9999rem);
@@ -2259,14 +2280,16 @@
   margin-left: -4rem;
   background: url(../images/ep13/product_arrow.svg) no-repeat center center/contain;
 }
-.opinion_column.ep13 #expert_insight .lao_tit .tit {
+.opinion_column.ep13 .lao_tit .tit.ep13_en {
   font-weight: 500;
+  letter-spacing: -0.02em;
 }
 .opinion_column.ep13 #expert_insight article + article {
   margin-top: 60rem;
 }
 .opinion_column.ep13 #expert_insight article .txt_box h3 {
   margin-top: 0;
+  letter-spacing: -0.03em;
 }
 .opinion_column.ep13 #expert_insight article .txt_box p {
   line-height: 20rem;
