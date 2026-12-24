@@ -721,27 +721,30 @@
     > .tit_box { border-top: 2px solid #111;
 
       .ep_tag { margin-top: 8rem;
-        .ep13_kv_label { @include font-size(13rem); font-weight: 700; line-height: 20rem; }
+        .ep13_kv_label { @include font-size(13rem); font-weight: 700; line-height: 20rem; letter-spacing: -0.02em; }
         .tit_box {
-          span { @include font-size(13rem); font-weight: 700; border-right: 1px solid rgba(17, 17, 17, .4); padding-right: 6rem; margin-right: 6rem; }
-          strong { @include font-size(12rem); font-weight: 600; }
+          span { @include font-size(13rem); font-weight: 700; letter-spacing: -0.02em; border-right: 1px solid rgba(17, 17, 17, .4); padding-right: 4rem; margin-right: 4rem; }
+          strong { @include font-size(12rem); font-weight: 600; letter-spacing: -0.02em; }
         }
       }
       h2 { @include font-size(28rem); line-height: 1.3; letter-spacing: -0.03em; margin: 50rem 0 59rem; }
     }
     .img_box { margin-left: 0 !important; width: 100% !important; padding: 0; border-top: 2px solid #111; border-bottom: 2px solid #111;
-      img + img { border-top: 2px solid #111; }
+      > div { display: flex;
+        & + div { border-top: 2px solid #111; }
+      }
+      img { display: block; width: 50%; height: auto; }
     }
-    .address { margin-top: 12rem; }
+    .address { margin-top: 12rem; letter-spacing: -0.03em; }
   }
 
   #curation { padding-top: 40rem; padding-bottom: 40rem; text-align: center;
-    .ep13_collab { display: flex; flex-direction: column; align-items: center; gap: 12rem; padding: 20rem 0;
-      .logo { width: 164rem; }
-      h2 { @include font-size(32rem); line-height: 1.2; letter-spacing: -0.03em; }
+    .ep13_collab { display: flex; flex-direction: column; align-items: center; gap: 24rem; padding: 20rem 0;
+      .logo { width: 169rem; }
+      h2 { width: 238rem; }
     }
     .introduce { margin-top: 10rem;
-      p { line-height: 1.6; }
+      p { line-height: 1.6; letter-spacing: -0.01em; }
       .hashtag { max-width: 300rem; margin-top: 20rem; }
     }
   }
@@ -750,13 +753,13 @@
     &.edge_cont::before, .house_intro { background-color: #a2a4a9; }
     &.ty_house02 {
       &.edge_cont::before, .house_intro { background-color: #a3bce1; }
-      .house_label::after { left: 0; right: 0; }
-      .house_plan .plan_tab { gap: 32rem; }
+      .house_plan .plan_tab { gap: 21rem; }
+      .ep13_product .swiper-wrapper { min-height: 342rem; }
     }
 
     .house_tit { padding: 40rem 0; text-align: center;
       .house_label { display: inline-block; position: relative; height: 18rem; @include font-size(12rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; vertical-align: top;
-        &::after { content: ''; position: absolute; left: -5rem; right: -5rem; top: 15rem; height: 2px; background-color: #111; }
+        &::after { content: ''; position: absolute; left: 0; right: 0; top: 15rem; height: 2px; background-color: #111; }
       }
       h2 { position: relative; height: 100rem; margin: 22rem 40rem 0; padding-top: 11rem; @include font-size(30rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em;
         &::before, &::after { content: ''; position: absolute; top: 0; width: 20rem; height: 100rem; background: url(../images/ep13/title_bracket.svg) no-repeat center center / contain; }
@@ -771,21 +774,21 @@
         'switch': (59.231% 36.858%, 71.795% 51.662%, 66.923% 58.61%, 22.821% 14.502%, 30.513% 33.837%, 14.872% 35.952%, 17.692% 35.952%, 39.231% 33.233%, 30.513% 50.151%, 40% 48.64%, 40% 51.964%, 43.333% 14.804%, 55.641% 11.48%),
         'plug': (35.641% 56.495%, 80% 58.912%, 80% 64.653%),
         'button': (17.692% 57.704%, 36.667% 54.683%, 36.667% 57.704%, 56.154% 64.048%, 76.154% 38.973%),
-        'heyhome': (76.41% 36.556%, 76.41% 55.287%),
+        'heyhome': (76.41% 36.556%, 54.872% 36.254%),
       ),
       'house02': (
         'switch': (48.974% 15.408%, 59.487% 11.782%, 31.538% 23.867%, 15.897% 26.284%, 22.308% 31.42%, 20% 44.109%, 28.462% 52.568%, 31.026% 45.015%, 39.487% 39.577%, 39.487% 42.598%, 28.462% 55.589%, 26.923% 74.018%, 52.564% 54.079%, 52.564% 56.798%, 52.564% 59.517%, 58.462% 54.985%, 73.333% 54.985%, 78.974% 72.81%, 74.872% 47.13%, 68.205% 47.13%, 66.154% 47.13%, 59.487% 42.296%, 59.487% 24.773%),
         'plug': (78.205% 39.275%, 62.051% 43.505%, 21.026% 14.199%),
         'humidity': (62.051% 39.577%, 82.821% 42.9%, 14.103% 13.595%),
         'button': (16.41% 48.64%, 30.513% 61.329%, 71.026% 62.84%, 65.641% 34.743%, 58.718% 72.205%),
-        'heyhome': (65.897% 25.68%, 68.974% 29.003%),
+        'heyhome': (44.872% 36.858%,),
       ),
     );
     .house_plan { position: relative; overflow: hidden; padding-top: 16rem;
       &::before { content: ''; position: absolute; left: $layout_pd; right: $layout_pd; top: 0; height: 2px; background-color: #111; }
-      .plan_tab { display: flex; justify-content: center; align-items: flex-start; gap: 48rem; height: 52rem; margin-bottom: 4rem;
+      .plan_tab { display: flex; justify-content: center; align-items: flex-start; gap: 40rem; height: 52rem; margin-bottom: 4rem;
         button { display: flex; flex-direction: column; align-items: center; gap: 4rem; padding: 0; @include font-size(12rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: #111; text-align: center; opacity: .4; transition: opacity .3s ease;
-          &::after { content: ''; width: 16rem; height: 16rem; background: no-repeat center center / contain; visibility: hidden; }
+          &::after { content: ''; width: 16rem; height: 16rem; background: no-repeat center center / contain; mix-blend-mode: hard-light; visibility: hidden; }
           &.on { opacity: 1;
             &::after { visibility: visible; }
           }
@@ -817,7 +820,7 @@
     }
     .house_txt { padding-bottom: 60rem;
       &::before { content: ''; display: block; height: 2px; margin-bottom: 24rem; background-color: #111; }
-      p { line-height: 1.6;
+      p { line-height: 1.6; letter-spacing: -0.01em;
         + p { margin-top: 22rem; }
       }
       .hashtag { margin-top: 24rem;
@@ -830,7 +833,7 @@
 
     .space_type_tit { position: sticky; left: 0; top: 43rem; z-index: 3; display: flex; align-items: center; height: 64rem; background-color: #fff; border-top: 2px solid #111; border-bottom: 2px solid #111;
       @include screen("mo") { top: calc(43rem + 56px); }
-      h3 { @include font-size(20rem); font-weight: 500; line-height: 24rem; }
+      h3 { @include font-size(20rem); font-weight: 500; line-height: 24rem; letter-spacing: -0.02em; }
     }
     .ep13_slider { overflow: hidden;
       .swiper-slide img { box-sizing: border-box; border-right: 2px solid #111; border-bottom: 2px solid #111; }
@@ -838,7 +841,7 @@
     }
     .space_txt { padding-top: 40rem;
       h4 { @include font-size(30rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
-      p { margin-top: 24rem; color: #444; line-height: 1.6;
+      p { margin-top: 24rem; color: #444; line-height: 1.6; letter-spacing: -0.01em;
         + p { margin-top: 22rem; }
       }
     }
@@ -850,7 +853,9 @@
     .switch_img + .aiot_list { padding-top: 40rem; }
     .aiot_point { border-top: 1px solid #111;
       + .aiot_point { margin-top: 60rem; }
-      .point_tit { display: flex; justify-content: space-between; gap: 12rem; padding-top: 12rem; font-weight: 700; line-height: 18rem; }
+      .point_tit { display: flex; justify-content: space-between; gap: 12rem; padding-top: 12rem; font-weight: 700; line-height: 18rem; letter-spacing: -0.02em;
+        strong { font-weight: inherit; }
+      }
       img { margin-top: 40rem; }
       &.ty_gap32 img { margin-top: 32rem; }
     }
@@ -861,41 +866,41 @@
     .txt_box { padding-bottom: 40rem;
       .dqm_black { width: 22rem; height: 19rem; background: url(../images/ep13/icon_dqm.png)no-repeat center center / contain; display: block;  }
       h3 { margin-top: 32rem; @include font-size(30rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.03em; }
-      p { margin-top: 24rem; line-height: 1.6;
+      p { margin-top: 24rem; line-height: 1.6; letter-spacing: -0.02em;
         + p { margin-top: 22rem; }
       }
     }
     .routine { border-top: 1px solid #111;
       + .routine { margin-top: 40rem; }
-      h4 { padding-top: 12rem; font-weight: 700; line-height: 18rem; }
+      h4 { padding-top: 12rem; font-weight: 700; line-height: 18rem; letter-spacing: -0.02em; }
     }
     .routine_list { display: flex; justify-content: center; align-items: center; gap: 24rem; margin-top: 24rem; text-align: center;
       &.ty_gap20 { gap: 20rem; }
       li { flex-shrink: 0; }
       .icon { width: 40rem; margin: 0 auto; }
-      p { margin-top: 4rem; @include font-size(12rem); font-weight: 600; line-height: 1.3; }
+      p { margin-top: 4rem; @include font-size(12rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
       .routine_arrow img { width: 16rem; }
       .routine_plus img { width: 16rem; }
     }
     .family { border-top: 1px solid #111;
-      h4 { padding-top: 14rem; font-weight: 700; line-height: 18rem; }
+      h4 { padding-top: 14rem; font-weight: 700; line-height: 18rem; letter-spacing: -0.02em; }
     }
     .family_list { display: flex; justify-content: center; gap: 24rem; margin-top: 40rem; text-align: center;
       li { width: 100rem; }
       .icon { width: 40rem; margin: 0 auto; }
       strong { display: block; margin-top: 4rem; @include font-size(12rem); font-weight: 600; line-height: 16rem; }
-      p { margin-top: 4rem; @include font-size(12rem); line-height: 16rem; white-space: nowrap; }
+      p { margin-top: 4rem; @include font-size(12rem); line-height: 16rem; letter-spacing: -0.02em; white-space: nowrap; }
     }
   }
 
   .ep13_product { overflow: hidden; padding: 60rem 0; background-color: #fff;
     .product_group + .product_group { margin-top: 60rem; }
-    h3 { padding: 0 $layout_pd; @include font-size(22rem); font-weight: 600; line-height: 30rem; }
+    h3 { padding: 0 $layout_pd; @include font-size(22rem); font-weight: 600; line-height: 30rem; letter-spacing: -0.015em; }
     .swiper { margin: 20rem $layout_pd 0;
       .swiper-slide { width: 200rem; }
       .scr_bar { margin: 19rem auto 6rem; }
     }
-    .pd_txt { margin-top: 16rem; line-height: 1.5;
+    .pd_txt { margin-top: 16rem; line-height: 1.5; letter-spacing: -0.01em;
       > span { @include font-size(12rem); color: #444; line-height: 1.5; }
       strong { display: block; margin-top: 2rem; font-weight: 700; line-height: 1.5; }
       p { margin-top: 2rem; @include font-size(12rem); color: #444; line-height: 1.5; }
@@ -912,12 +917,13 @@
     }
   }
 
+  .lao_tit .tit.ep13_en { font-weight: 500; letter-spacing: -0.02em; }
+
   #expert_insight {
-    .lao_tit .tit { font-weight: 500; }
     article {
       + article { margin-top: 60rem; }
       .txt_box {
-        h3 { margin-top: 0; }
+        h3 { margin-top: 0; letter-spacing: -0.03em; }
         p { line-height: 20rem; }
       }
       .scr_bar { margin: 19rem auto 6rem; }
